@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>Qendrim Sadiku</title>
 <meta name="viewport" content="width=device-width">
-<meta name="description" content="Qendrim Sadiku is a front-end developer who makes small, free programs: Clip50, a clipboard history, and Disk Checker, which shows what fills up your PC.">
+<meta name="description" content="Qendrim Sadiku is a full-stack developer who builds websites, web apps and small free programs with PHP, Laravel, WordPress, Node.js, Express and Next.js.">
 <meta property="og:title" content="Qendrim Sadiku">
-<meta property="og:description" content="Front-end developer. I make small, free programs for your computer.">
+<meta property="og:description" content="Full-stack developer. I build websites, web apps and small, free programs.">
 <meta property="og:image" content="https://qendrim-sadiku.github.io/disk-checker/disk-checker.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6e66'/%3E%3Ccircle cx='15' cy='15' r='7' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='m19 19 6 6' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,6vw,80px)}
 h2{font-size:clamp(32px,4vw,48px)}
 p{margin:0;max-width:52ch;color:var(--soft);font-size:clamp(17px,1.5vw,20px)}
@@ -46,27 +46,36 @@ header,.plain{background:var(--panel)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
 .pair :last-child{margin-top:12%}
 #disk .win{width:min(100%,600px)}
+h3{font-size:clamp(24px,2.4vw,30px)}h3 a{text-decoration:none}h3 a:hover{color:var(--main);text-decoration:underline}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,80px) clamp(28px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
+.work article{display:grid;gap:24px;align-content:start}
+.work article>div{display:grid;gap:12px;align-content:start}
+.work .win{width:100%}.work p{font-size:17px}
+.work .wide{grid-column:1/-1;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px clamp(28px,4vw,56px);align-items:center}
+.tech{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tech li{font-size:15px;font-weight:500;line-height:1.2;padding:7px 12px;border-radius:7px;background:var(--panel)}
+.plain .tech li{background:#fff}
 #about .in{display:grid;gap:22px;justify-items:start}
 footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:22px;font-size:15px;color:var(--soft);border-top:1px solid var(--rule)}
 footer a,footer span{padding:8px 0}
 footer span{margin-right:auto}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.flip .text{order:-1}.both{padding:0 0 8% 6%}.both .clip{left:0;width:34%}.pair{max-width:620px}}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.flip .text{order:-1}.both{padding:0 0 8% 6%}.both .clip{left:0;width:34%}.pair{max-width:620px}.work .wide{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 nav{gap:20px}nav a.far{display:none}
 .text h1+p{max-width:none}.go,.btn{width:100%}.btn{text-align:center}
 .both{padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .both .disk,.both .clip{position:static;width:100%}.both .clip{margin-top:14%}
-.pair{gap:12px}footer span{width:100%}}
+.pair{gap:12px}.work{grid-template-columns:minmax(0,1fr)}footer span{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header id="top">
-  <nav><a href="#top">Qendrim Sadiku</a><a href="#clip50">Clip50</a><a href="#disk">Disk Checker</a><a class="far" href="#about">About</a></nav>
+  <nav><a href="#top">Qendrim Sadiku</a><a href="#clip50">Programs</a><a href="#work">Websites</a><a class="far" href="#about">About</a></nav>
   <div class="top"><div class="in two">
     <div class="text">
       <h1>Qendrim Sadiku</h1>
-      <p>I’m a front-end developer, and I make small, free programs for your computer.</p>
+      <p>I’m a full-stack developer. I build websites, web apps and small, free programs.</p>
       <div class="go"><a class="btn" href="#clip50">See what I made</a></div>
     </div>
     <div class="both">
@@ -95,9 +104,22 @@ nav{gap:20px}nav a.far{display:none}
   </div>
 </div></section>
 
-<section class="band" id="about"><div class="in">
+<section class="band" id="work"><div class="in">
+  <h2>Websites and web apps</h2>
+  <div class="work">
+    <article class="wide"><a href="https://rentwheels-alpha.vercel.app/"><img class="win" src="work-rent.jpg" width="1200" height="750" alt="The Rentwheels home page, with a search for cars by city and date" loading="lazy"></a>
+      <div><h3><a href="https://rentwheels-alpha.vercel.app/">Rentwheels</a></h3><p>A demo marketplace where people rent cars from owners nearby. It has bookings, messages, driver rides and an admin area, in English and Albanian.</p><ul class="tech"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind CSS</li></ul></div></article>
+    <article><a href="https://www.game-u.com/"><img class="win" src="work-gameu.jpg" width="1200" height="750" alt="The GameU home page, for online game design and coding classes" loading="lazy"></a>
+      <div><h3><a href="https://www.game-u.com/">GameU</a></h3><p>Online classes in game design, coding and digital art. I wrote custom WordPress plugins for it, such as the event calendars and the instructor pages.</p><ul class="tech"><li>WordPress</li><li>PHP</li><li>Divi</li><li>JavaScript</li></ul></div></article>
+    <article><a href="https://everleaf.de/"><img class="win" src="work-everleaf.jpg" width="1200" height="750" alt="The EverLeaf home page, in German, for sales and customer care services" loading="lazy"></a>
+      <div><h3><a href="https://everleaf.de/">EverLeaf</a></h3><p>The German website of a company that does sales and customer care for other businesses, with its own theme, a blog and contact forms.</p><ul class="tech"><li>WordPress</li><li>PHP</li><li>Bootstrap</li><li>JavaScript</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="band plain" id="about"><div class="in">
   <h2>About me</h2>
-  <p>I’m Qendrim, a front-end developer. My code has been on GitHub since 2015. I like small programs that do one thing, say clearly what they’re doing, and keep your files on your own computer.</p>
+  <p>I’m Qendrim, a full-stack developer. I work on both sides of a website: what people see, and the server and database behind it. My code has been on GitHub since 2015.</p>
+  <ul class="tech" aria-label="What I work with"><li>PHP</li><li>Laravel</li><li>WordPress</li><li>Node.js</li><li>Express</li><li>Next.js</li></ul>
   <p>Found a bug, or want to talk about a project? You can reach me through GitHub.</p>
   <a class="btn" href="https://github.com/qendrim-sadiku">Find me on GitHub</a>
 </div></section>
