@@ -3,47 +3,46 @@
 <head>
 <meta charset="utf-8">
 <title>Disk Checker</title>
-<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Disk Checker is a free Windows program that shows what takes the most space on your PC, what each file is, and what happens if you delete it.">
 <meta property="og:title" content="Disk Checker">
 <meta property="og:description" content="See what is filling up your PC, and what happens if you delete it. Free, for Windows.">
 <meta property="og:image" content="https://qendrim-sadiku.github.io/disk-checker/disk-checker.png">
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap">
 <style>
-:root{color-scheme:light;--ink:#14211f;--soft:#52625f;--rule:#dce4e2;--panel:#eef3f2;--main:#0f6e66;--teal:#2dd4bf;--amber:#f5b250;--night:#0f141a;--side:#141b23;--card:#1c252f;--hover:#24303c;--line:#2a3643;--text:#e6edf3;--dim:#92a0ae;--red:#d64545;--blue:#78acfa;--pink:#f47070}
+:root{color-scheme:light;--ink:#141414;--soft:#666;--rule:#dedede;--pad:max(clamp(20px,4vw,64px),(100% - 1520px)/2 + 64px);--teal:#2dd4bf;--amber:#f5b250;--night:#0f141a;--side:#141b23;--card:#1c252f;--hover:#24303c;--line:#2a3643;--text:#e6edf3;--dim:#92a0ae;--red:#d64545;--blue:#78acfa;--pink:#f47070}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.025em;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5vw,60px)}
-h2{font-size:clamp(28px,3.2vw,40px)}
-h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
-p{margin:0;max-width:60ch;color:var(--soft)}
-p b{color:var(--ink)}
-a{color:inherit;text-underline-offset:.2em}
+html{scroll-padding-top:28px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 clamp(17px,1.3vw,20px)/1.5 "General Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.04;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(36px,5vw,84px);line-height:1.08;max-width:15em;text-wrap:pretty}
+h2{font-size:clamp(30px,3.4vw,54px);text-wrap:balance}
+h3{font-size:clamp(20px,1.6vw,25px);letter-spacing:-.015em;line-height:1.25}
+p{margin:0;max-width:34em;color:var(--soft)}
+p b{color:var(--ink);font-weight:500}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:#a5a5a5}
+a:hover{text-decoration-color:currentColor}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--main);outline-offset:3px}
-.in{max-width:1200px;margin:auto}
-.band,.top,nav,footer{padding-inline:max(20px,5vw,(100vw - 1200px)/2)}
-.band{padding-block:clamp(56px,8vw,104px)}
-nav{display:flex;align-items:center;gap:8px 28px;padding-block:14px}
-nav a{padding:10px 0;text-decoration:none;font-weight:500;font-size:16px}
-nav a:hover,footer a:hover{color:var(--main)}
-nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-right:auto}
-nav img{width:32px;height:32px}
-.top{padding-block:clamp(28px,5vw,64px) clamp(56px,8vw,104px)}
-.say{display:grid;gap:18px;justify-items:center;text-align:center;margin-bottom:clamp(32px,5vw,56px)}
-.say p{font-size:clamp(17px,1.6vw,20px);max-width:52ch}
-.btn{display:inline-block;background:var(--main);color:#fff;font-weight:600;line-height:1.2;padding:15px 24px;border-radius:10px;text-decoration:none}
-.btn:hover{background:#0b5750}
-.hint{display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between;align-items:center;margin-top:14px;font-size:15px;color:var(--soft)}
-.hint button{background:none;border:0;padding:10px 0;color:var(--main);font-weight:600}
-.hint button:hover{text-decoration:underline}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:3px}
+.band,.top,nav,footer{padding-inline:var(--pad)}
+.band{padding-bottom:clamp(80px,11vw,180px)}
+nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);padding-block:12px}
+nav a{padding-block:10px;white-space:nowrap;text-decoration:none}nav a:hover{text-decoration:underline}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:500;margin-right:auto}
+nav img{width:28px;height:28px}
+.top{padding-block:clamp(56px,11vh,130px) clamp(80px,11vw,180px)}
+.say{display:grid;gap:clamp(24px,3.4vh,36px);justify-items:start;margin-bottom:clamp(48px,8vh,96px)}
+.say p{font-size:clamp(18px,1.6vw,24px)}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:500;line-height:1.2;padding:16px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:#3a3a3a}.btn:focus-visible{outline-color:var(--ink);border-radius:12px}
+.hint{display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between;align-items:center;margin-top:14px;font-size:16px;color:var(--soft)}
+.hint button{background:none;border:0;padding:10px 0;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:#a5a5a5}
+.hint button:hover{text-decoration-color:currentColor}
 
 /* The app, drawn with its own colours */
-.app{position:relative;background:var(--night);color:var(--text);border-radius:12px;box-shadow:0 24px 56px -12px #14211f59;font:14.5px/1.35 "Segoe UI",Figtree,sans-serif;overflow:hidden}
+.app{position:relative;background:var(--night);color:var(--text);border-radius:12px;font:14.5px/1.35 "Segoe UI","General Sans",sans-serif;overflow:hidden}
 .app :focus-visible{outline:2px solid var(--teal);outline-offset:1px}
 .bar{display:flex;align-items:center;height:36px;padding-left:14px;font-size:12.5px;background:#0b0f14;color:var(--dim);gap:9px}
 .bar img{width:16px;height:16px}
@@ -96,13 +95,13 @@ nav img{width:32px;height:32px}
 .foot .plain{background:none;border:0;color:var(--dim);padding:7px 4px}
 .del{background:var(--red)!important;color:#fff}
 .info{background:var(--side);padding:14px 16px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.info h3{font:600 17px/1.3 "Segoe UI",Figtree,sans-serif;letter-spacing:0;overflow-wrap:anywhere;margin-bottom:8px}
+.info h3{font:600 17px/1.3 "Segoe UI","General Sans",sans-serif;letter-spacing:0;overflow-wrap:anywhere;margin-bottom:8px}
 .info p{margin:0 0 2px}
 .risk{display:inline-block;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:6px;padding:5px 10px;margin-bottom:8px}
 .ask{position:absolute;inset:0;background:#000a;display:grid;place-items:center;padding:16px}
 .ask[hidden]{display:none}
 .ask>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px}
-.ask h3{font:600 20px/1.3 "Segoe UI",Figtree,sans-serif;letter-spacing:0}
+.ask h3{font:600 20px/1.3 "Segoe UI","General Sans",sans-serif;letter-spacing:0}
 .ask .list{overflow-y:auto;display:grid;gap:8px}
 .ask .list div{background:var(--side);border-radius:8px;padding:10px 13px}
 .ask .list small,.ask .sum{color:var(--dim);font-size:13px}
@@ -112,24 +111,23 @@ nav img{width:32px;height:32px}
 .rows li.about{display:block;height:auto;background:var(--side);padding:12px 14px 14px;margin:0 0 6px}
 
 /* The page below it */
-.plain{background:var(--panel)}
-.labels{margin-top:clamp(24px,3.5vw,44px);border-bottom:1px solid var(--rule)}
-.labels div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);gap:4px 32px;align-items:baseline;padding:18px 0;border-top:1px solid var(--rule)}
+.labels{margin-top:clamp(32px,4.5vw,72px)}
+.labels div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr);gap:4px clamp(20px,3vw,48px);align-items:baseline;padding-block:clamp(20px,1.9vw,30px);border-top:1px solid var(--rule)}
 .labels h3{display:flex;gap:12px;align-items:baseline}
 .labels h3::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--c)}
-.labels b{font-weight:500}
+.labels b{font-weight:400}
 .labels span{color:var(--soft)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,88px);align-items:start}
-.lead{display:grid;gap:16px;justify-items:start}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);align-items:start}
+.lead{display:grid;gap:20px;justify-items:start}.lead h2{margin-bottom:8px}
 .checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
-.checks li{padding:14px 0;border-top:1px solid #cfdad7;font-weight:500}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,6vw,88px);margin-top:clamp(24px,3.5vw,44px)}
-.facts div{display:grid;gap:6px;align-content:start}
+.checks li{padding:14px 0;border-top:1px solid var(--rule)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,64px) clamp(32px,6vw,96px);margin-top:clamp(32px,4.5vw,72px)}
+.facts div{display:grid;gap:10px;align-content:start}
 pre{margin:0;width:100%;background:var(--night);color:var(--text);font:14.5px/1.7 Consolas,Menlo,monospace;padding:20px 22px;border-radius:12px;overflow-x:auto}
 pre i{color:var(--dim);font-style:normal}
-small{font-size:14px;color:var(--soft)}
+small{font-size:16px;color:var(--soft)}
 code{font:13px Consolas,Menlo,monospace;overflow-wrap:anywhere}
-footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:22px;font-size:15px;color:var(--soft)}
+footer{display:flex;flex-wrap:wrap;gap:2px 30px;padding-block:28px 40px;color:var(--soft)}
 footer a{padding:8px 0}
 footer span{margin-right:auto;padding:8px 0}
 
@@ -144,9 +142,9 @@ footer span{margin-right:auto;padding:8px 0}
 .labels div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.labels h3{grid-column:1/-1}.labels b,.labels span{padding-left:23px}.labels span{padding-left:0}
 }
 @media(max-width:600px){
-.facts{grid-template-columns:minmax(0,1fr);gap:24px}.checks{gap:0 18px}
+.facts{grid-template-columns:minmax(0,1fr)}.checks{gap:0 18px}
 nav a:not(.logo):not(.keep){display:none}
-.say{justify-items:start;text-align:left}.say .btn,.lead .btn{width:100%;text-align:center}
+.say .btn,.lead .btn{width:100%;text-align:center}
 .app{margin-inline:-10px}.bar svg{display:none}
 .mid{padding-inline:10px}.foot{margin-inline:-10px;padding-inline:12px}
 .tools .up{display:none}.path{flex-wrap:nowrap;overflow-x:auto}
@@ -160,7 +158,6 @@ nav a:not(.logo):not(.keep){display:none}
 footer span{width:100%}
 }
 @media(max-width:340px){.checks{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -193,7 +190,7 @@ footer span{width:100%}
 </header>
 
 <main>
-<section class="band plain" id="labels"><div class="in">
+<section class="band" id="labels"><div class="in">
   <h2>Every file gets a plain answer</h2>
   <div class="labels">
     <div style="--c:#14a897"><h3>Usually safe to delete</h3><b>Temporary files, caches, build files</b><span>They are leftovers, or programs make them again by themselves.</span></div>
@@ -213,7 +210,7 @@ footer span{width:100%}
   <ul class="checks"><li>Installed programs</li><li>Steam and Epic games</li><li>Shortcuts</li><li>What starts with Windows</li><li>Background services</li><li>Ollama AI models</li><li>Scripts on your Desktop</li><li>Programs open right now</li></ul>
 </div></section>
 
-<section class="band plain" id="safe"><div class="in">
+<section class="band" id="safe"><div class="in">
   <h2>Hard to delete the wrong thing</h2>
   <div class="facts">
     <div><h3>Everything goes to the Recycle Bin</h3><p>You can restore it until you empty the bin. If something is too big to fit there, Windows asks you first.</p></div>
