@@ -3,171 +3,347 @@
 <head>
 <meta charset="utf-8">
 <title>Qendrim Sadiku</title>
-<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Qendrim Sadiku is a full-stack developer who builds websites, web apps and small free programs with React, Next.js, Node.js, Laravel and WordPress. 9+ years of experience.">
 <meta property="og:title" content="Qendrim Sadiku">
 <meta property="og:description" content="Full-stack developer. I build websites, web apps and small, free programs.">
 <meta property="og:image" content="https://qendrim-sadiku.github.io/work-rent.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6e66'/%3E%3Ccircle cx='15' cy='15' r='7' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='m19 19 6 6' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M0 3h32M0 9h32M0 23h32M0 29h32M0 16q8-9 16 0t16 0' stroke='%230a0a0a' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Familjen+Grotesk:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--ink:#14211f;--soft:#52625f;--rule:#dce4e2;--panel:#eef3f2;--main:#0f6e66}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#fff}
+@property --fg{syntax:'<color>';inherits:true;initial-value:#0a0a0a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
-h1{font-size:clamp(44px,6vw,80px)}
-h2{font-size:clamp(32px,4vw,48px)}
-p{margin:0;max-width:52ch;color:var(--soft);font-size:clamp(17px,1.5vw,20px)}
-a{color:inherit;text-underline-offset:.2em}
-img{display:block;max-width:100%;height:auto}
-:focus-visible{outline:3px solid var(--main);outline-offset:3px}
-.in{max-width:1200px;margin:auto}
-nav,.top,.band,footer{padding-inline:max(20px,5vw,(100vw - 1200px)/2)}
-.band{padding-block:clamp(56px,8vw,112px)}
-nav{display:flex;align-items:center;gap:28px;padding-block:14px}
-nav a{padding:10px 0;text-decoration:none;font-weight:500;font-size:16px}
-nav a:hover,footer a:hover{color:var(--main)}
-nav a:first-child{margin-right:auto;font-weight:700;font-size:18px}
-header,.plain{background:var(--panel)}
-.top{padding-block:clamp(32px,5vw,72px) clamp(56px,8vw,104px)}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(36px,6vw,88px);align-items:center}
-.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
-.text{display:grid;gap:20px;justify-items:start}
-.text h1+p{font-size:clamp(19px,1.9vw,24px);line-height:1.45;max-width:28ch}
-.go{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;color:var(--soft);font-size:16px}
-.btn{display:inline-block;background:var(--main);color:#fff;font-size:17px;font-weight:600;line-height:1.2;padding:15px 24px;border-radius:10px;text-decoration:none}
-.btn:hover{background:#0b5750}
-.win{border-radius:10px;box-shadow:0 24px 56px -12px #14211f59}
-/* The two programs, one in front of the other */
-.both{position:relative;padding-bottom:9%}
-.both .clip{position:absolute;left:-7%;bottom:0;width:29%}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
-.pair :last-child{margin-top:12%}
-#disk .win{width:min(100%,600px)}
-h3{font-size:clamp(24px,2.4vw,30px)}h3 a{text-decoration:none}h3 a:hover{color:var(--main);text-decoration:underline}
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,80px) clamp(28px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
-.work article{display:grid;gap:24px;align-content:start}
-.work article>div{display:grid;gap:12px;align-content:start}
-.work .win{width:100%}.work p{font-size:17px}
-.work .wide{grid-column:1/-1;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px clamp(28px,4vw,56px);align-items:center}
-.tech{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.tech li{font-size:15px;font-weight:500;line-height:1.2;padding:7px 12px;border-radius:7px;background:var(--panel)}
-.plain .tech li{background:#fff}
-.quiet{background:none;color:var(--main);box-shadow:inset 0 0 0 2px var(--main)}.quiet:hover{background:var(--main);color:#fff}
-.jobs{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0}
-.jobs>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;padding-block:28px;border-top:1px solid #cfdad7}
-.jobs h3{line-height:1.2}.jobs .org{color:var(--ink);font-weight:600;font-size:17px;margin-top:4px}.jobs .when{font-size:17px;padding-top:4px}
-.jobs ul{margin:12px 0 0;padding-left:20px;color:var(--soft);max-width:64ch}.jobs ul li+li{margin-top:6px}
-.early{border-top:1px solid #cfdad7;padding-top:28px;max-width:none;font-size:17px}.early b{color:var(--ink)}
-.also{margin-top:clamp(56px,7vw,88px)}
-.more{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,56px);color:var(--soft)}
-.more li{padding-block:18px;border-top:1px solid var(--rule)}.more b{display:block;color:var(--ink);font-weight:600}
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
-.skills h3{font-size:22px;margin-bottom:16px}
-#about .in{display:grid;gap:22px;justify-items:start}
-footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:22px;font-size:15px;color:var(--soft);border-top:1px solid var(--rule)}
-footer a,footer span{padding:8px 0}
-footer span{margin-right:auto}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.flip .text{order:-1}.both{padding:0 0 8% 6%}.both .clip{left:0;width:27%}.pair{max-width:620px}.work .wide{grid-template-columns:minmax(0,1fr)}.jobs>li{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){
-nav{gap:20px}nav a.far{display:none}
-.text h1+p{max-width:none}.go,.btn{width:100%}.btn{text-align:center}
-.both{padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.both .disk,.both .clip{position:static;width:100%}.both .clip{margin-top:14%}
-.pair{gap:12px}.work,.skills,.more{grid-template-columns:minmax(0,1fr)}footer span{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{--bg:#fff;--fg:#0a0a0a;transition:--bg .7s,--fg .35s;background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.still{transition:none;scroll-behavior:auto}
+body{margin:0;font:clamp(18px,1.45vw,21px)/1.5 "Familjen Grotesk","Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:4px solid currentColor;outline-offset:4px}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+main{overflow:clip}
+h1,h2,.name,.row{font-family:Anybody,"Arial Black",sans-serif;font-weight:900}
+h2{font-size:clamp(34px,4.6vw,68px);line-height:1;font-variation-settings:"wdth" 125;letter-spacing:-.03em;text-wrap:balance}
+nav,main,footer,.hi{padding-inline:clamp(20px,4vw,64px)}
+
+/* First screen: the name is only there because the lines change direction */
+header{position:relative;height:100svh;min-height:600px;background:#fff;color:#0a0a0a;display:flex;flex-direction:column;overflow:hidden}
+#lines{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+nav{position:relative;z-index:1;display:flex;gap:clamp(18px,3vw,40px);background:#fff;border-bottom:4px solid #0a0a0a;font-weight:600}
+nav a{padding-block:15px;text-decoration:none}nav>*{white-space:nowrap}nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto}
+h1{position:relative;flex:1;display:grid;align-content:center;font-size:19vw;line-height:.82;text-transform:uppercase;padding-inline:4vw;pointer-events:none}
+.gl h1{opacity:0}
+.hi{position:relative;z-index:1;align-self:flex-start;background:#fff;border:4px solid #0a0a0a;border-width:4px 4px 0 0;padding-block:24px 28px;padding-right:32px;max-width:640px;font-size:clamp(20px,2vw,27px);line-height:1.3;font-weight:500}
+.hi a{display:inline-block;margin-top:14px;font-weight:600}
+
+/* Projects */
+.p{padding-block:clamp(72px,11vw,170px)}
+.name{font-size:clamp(56px,13vw,190px);line-height:.8;white-space:nowrap;text-transform:uppercase;letter-spacing:-.02em;padding-bottom:.16em}
+.name a{text-decoration:none}
+.body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px clamp(20px,3vw,48px);align-items:end;margin-top:clamp(12px,1.6vw,26px)}
+.pic{grid-column:1/9;position:relative;display:block}
+.say{grid-column:9/13;display:grid;gap:16px;position:relative;z-index:1}
+.p:nth-of-type(even) .pic{grid-column:5/13;order:2}.p:nth-of-type(even) .say{grid-column:1/5}
+.pic canvas{position:absolute;top:0;left:-30%;width:160%;height:100%;visibility:hidden;pointer-events:none}
+.pic.live canvas{visibility:visible}.pic.live img{visibility:hidden}
+.say b{font-weight:600}
+.go{font-weight:600;overflow-wrap:anywhere}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,32px);align-items:start}
+.duo .pic{grid-column:auto!important}
+.p .duo{grid-column:1/9}.p:nth-of-type(even) .duo{grid-column:5/13;order:2}
+.duo .pic:last-child{margin-top:18%}
+
+section{padding-block:clamp(80px,11vw,170px)}
+.work,.apps{padding-block:0}
+.shut li{border-top:4px solid;padding-block:20px 26px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px clamp(20px,3vw,48px);align-items:baseline}
+.shut h3{grid-column:1/8;font-size:clamp(25px,3.2vw,46px);line-height:1.1;font-weight:500;letter-spacing:-.02em}.shut p{grid-column:8/13}
+h2+*{margin-top:clamp(34px,5vw,72px)}
+
+/* Jobs, drawn on one line of years so you can see them overlap */
+.time{position:relative}
+.time li,.years{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px clamp(20px,4vw,64px)}
+.years{font-weight:600;font-size:16px;padding-bottom:10px}
+.years div{grid-column:2;display:flex}.years span{flex:1}
+.time li{border-top:2px solid;padding-block:22px 28px}
+.time li.old{padding-block:12px;align-items:center}
+.time h3{font-size:clamp(22px,2vw,29px);line-height:1.15;font-weight:600}
+.time h3+p{font-weight:600}.time li p+p{margin-top:8px}
+.time .old h3{font-size:inherit;font-weight:500}
+.track{position:relative;align-self:stretch;min-height:26px;background:linear-gradient(90deg,color-mix(in srgb,var(--fg) 22%,transparent) 2px,transparent 0) 0 0/10% 100%}
+.track i{position:absolute;inset:0 calc(100% - var(--b)*1%) 0 calc(var(--a)*1%);background:repeating-linear-gradient(115deg,var(--fg) 0 7px,transparent 7px 14px);background-size:200% 100%;transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1)}
+.time li:hover i{background-image:repeating-linear-gradient(65deg,var(--fg) 0 11px,transparent 11px 14px)}
+.wait .track i{clip-path:inset(0 100% 0 0)}
+
+/* Skills: words push each other when you touch them */
+.words{display:grid;gap:.02em}
+.row{display:flex;justify-content:space-between;white-space:nowrap;line-height:.98;font-size:clamp(22px,5.6vw,92px);letter-spacing:-.02em;cursor:default}
+
+#about{display:grid;gap:28px}
+#about h2+*{margin-top:0}
+.big{font-size:clamp(25px,3.3vw,50px);line-height:1.18;letter-spacing:-.02em;font-weight:500;max-width:24em;text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;gap:14px}
+.links a{border:4px solid;padding:16px 26px;font-weight:600;text-decoration:none;background:var(--fg)}
+.links a span{color:var(--bg)}
+.links a+a{background:none}.links a+a span{color:inherit}
+.links a:hover{background:none}.links a:hover span{color:inherit}.links a+a:hover{background:var(--fg)}.links a+a:hover span{color:var(--bg)}
+footer{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:26px 40px;border-top:4px solid;font-weight:600}
+footer a{padding-block:8px}footer span{padding-block:8px;margin-right:auto}
+.stop{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:15px 0;cursor:pointer}.stop:hover{text-decoration:underline;text-underline-offset:.18em}
+footer .stop{padding-block:8px}
+
+@media(max-width:800px){
+.far{display:none}
+.pic,.say,.p .duo,.p:nth-of-type(even) :is(.pic,.say,.duo){grid-column:1/-1;order:0}
+.shut h3,.shut p{grid-column:1/-1}
+.time li{grid-template-columns:minmax(0,1fr)}.years{display:block}.years span:nth-child(even){visibility:hidden}
+.track{height:26px}
+.hi{border-right:0;max-width:none;align-self:stretch}
+}
+@media(max-width:370px){nav{font-size:15.5px;gap:11px}}
 </style>
 </head>
 <body>
 <header id="top">
-  <nav><a href="#top">Qendrim Sadiku</a><a href="#work">Websites</a><a class="far" href="#experience">Experience</a><a class="far" href="#about">About</a><a href="#clip50">Programs</a></nav>
-  <div class="top"><div class="in two">
-    <div class="text">
-      <h1>Qendrim Sadiku</h1>
-      <p>I’m a full-stack developer with 9+ years of experience. I build websites, web apps, AI tools and small, free programs.</p>
-      <div class="go"><a class="btn" href="#work">See what I made</a></div>
-    </div>
-    <div class="both">
-      <picture><source media="(max-width:600px)" srcset="phone-everleaf.jpg"><img class="win disk" src="work-everleaf.jpg" alt="The EverLeaf website"></picture>
-      <img class="win clip" src="phone-rent.jpg" alt="The Rentwheels web app on a phone">
-    </div>
-  </div></div>
+  <canvas id="lines" aria-hidden="true"></canvas>
+  <nav><a href="#top">Qendrim Sadiku</a><a href="#work">Projects</a><a class="far" href="#experience">Experience</a><a class="far" href="#about">About</a><a class="far" href="#programs">Programs</a><button class="stop" type="button">Stop motion</button></nav>
+  <h1><span>Qendrim</span> <span>Sadiku</span></h1>
+  <div class="hi"><p>I’m a full-stack developer with 9+ years of experience. I build websites, web apps, AI tools and small, free programs.</p><a href="#work">See my projects</a></div>
 </header>
 
 <main>
-<section class="band" id="work"><div class="in">
-  <h2>Websites and web apps</h2>
-  <div class="work">
-    <article class="wide"><a href="https://rentwheels-alpha.vercel.app/"><img class="win" src="work-rent.jpg" width="1200" height="750" alt="The Rentwheels home page, with a search for cars by city and date" loading="lazy"></a>
-      <div><h3><a href="https://rentwheels-alpha.vercel.app/">Rentwheels</a></h3><p>A demo marketplace where people rent cars from owners nearby. It has bookings, messages, driver rides and an admin area, in English and Albanian.</p><ul class="tech"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind CSS</li></ul></div></article>
-    <article class="wide"><a href="https://e-baa.com/"><img class="win" src="work-ebaa.jpg" width="1200" height="750" alt="The E-baa home page, in Albanian, with product groups and a holiday offer" loading="lazy"></a>
-      <div><h3><a href="https://e-baa.com/">E-baa</a></h3><p>An online shop from Kosovo for home goods and electronics. I helped give it a new look, added features and connected it to other systems.</p><ul class="tech"><li>Laravel</li><li>PHP</li><li>REST APIs</li></ul></div></article>
-    <article><a href="https://www.game-u.com/"><img class="win" src="work-gameu.jpg" width="1200" height="750" alt="The GameU home page, for online game design and coding classes" loading="lazy"></a>
-      <div><h3><a href="https://www.game-u.com/">GameU</a></h3><p>Online classes in game design, coding and digital art. I write custom WordPress plugins for it, such as the event calendars and the instructor pages, and helped move it from Divi 4 to Divi 5.</p><ul class="tech"><li>WordPress</li><li>PHP</li><li>Divi</li><li>JavaScript</li></ul></div></article>
-    <article><a href="https://orbit.game-u.com/"><img class="win" src="work-orbit.jpg" width="1200" height="750" alt="The Orbit sign-in page, with pictures of game courses behind it" loading="lazy"></a>
-      <div><h3><a href="https://orbit.game-u.com/">Orbit by GameU</a></h3><p>The learning platform for GameU’s students. I work on the pages people use, connect them to the server and fix problems on the live site.</p><ul class="tech"><li>TypeScript</li><li>Python</li><li>FastAPI</li></ul></div></article>
-    <article><a href="https://everleaf.de/"><img class="win" src="work-everleaf.jpg" width="1200" height="750" alt="The EverLeaf home page, in German, for sales and customer care services" loading="lazy"></a>
-      <div><h3><a href="https://everleaf.de/">EverLeaf</a></h3><p>A German company that does sales and customer care for other businesses. I built website features, job listings, application forms and content in several languages.</p><ul class="tech"><li>WordPress</li><li>PHP</li><li>Bootstrap</li><li>JavaScript</li></ul></div></article>
-    <article><a href="https://patzina-lotz.com/"><img class="win" src="work-patzina.jpg" width="1200" height="750" alt="The Patzina Lotz home page, in German, for a law firm" loading="lazy"></a>
-      <div><h3><a href="https://patzina-lotz.com/">Patzina Lotz</a></h3><p>I built the whole website for this German law firm, which works on court cases and company law. It comes in more than one language.</p><ul class="tech"><li>WordPress</li><li>Elementor</li><li>WPML</li><li>PHP</li></ul></div></article>
-  </div>
-  <h3 class="also">Behind a login</h3>
-  <ul class="more">
-    <li><b>CYDEO learning platform</b>Reusable page parts and course management tools, built with Angular and TypeScript.</li>
-    <li><b>EverLeaf AI assistant</b>Answers staff questions about work and days of leave.</li>
-    <li><b>EverLeaf staff system</b>Manages staff, bonuses and payroll tasks.</li>
-    <li><b>Elkos booking system</b>Handles bookings inside the company.</li>
+<section class="work" id="work" aria-label="Projects">
+  <article class="p" data-c="#ff4a1c,#0a0a0a">
+    <h2 class="name"><a href="https://rentwheels-alpha.vercel.app/">Rentwheels</a></h2>
+    <div class="body"><a class="pic" href="https://rentwheels-alpha.vercel.app/" tabindex="-1"><img src="work-rent.jpg" width="1200" height="750" alt="The Rentwheels home page, with a search for cars by city and date"></a>
+    <div class="say"><p>A demo marketplace where people rent cars from owners nearby. It has bookings, messages, driver rides and an admin area, in English and Albanian.</p><p><b>Next.js, TypeScript, PostgreSQL, Prisma, Tailwind CSS</b></p><a class="go" href="https://rentwheels-alpha.vercel.app/">rentwheels-alpha.vercel.app</a></div></div>
+  </article>
+  <article class="p" data-c="#9cc8ff,#0a0a0a">
+    <h2 class="name"><a href="https://e-baa.com/">E-baa</a></h2>
+    <div class="body"><a class="pic" href="https://e-baa.com/" tabindex="-1"><img src="work-ebaa.jpg" width="1200" height="750" alt="The E-baa home page, in Albanian, with product groups and a holiday offer" loading="lazy"></a>
+    <div class="say"><p>An online shop from Kosovo for home goods and electronics. I helped give it a new look, added features and connected it to other systems.</p><p><b>Laravel, PHP, REST APIs</b></p><a class="go" href="https://e-baa.com/">e-baa.com</a></div></div>
+  </article>
+  <article class="p" data-c="#ff2b73,#0a0a0a">
+    <h2 class="name"><a href="https://www.game-u.com/">GameU</a></h2>
+    <div class="body"><a class="pic" href="https://www.game-u.com/" tabindex="-1"><img src="work-gameu.jpg" width="1200" height="750" alt="The GameU home page, for online game design and coding classes" loading="lazy"></a>
+    <div class="say"><p>Online classes in game design, coding and digital art. I write custom WordPress plugins for it, such as the event calendars and the instructor pages, and helped move it from Divi 4 to Divi 5.</p><p><b>WordPress, PHP, Divi, JavaScript</b></p><a class="go" href="https://www.game-u.com/">game-u.com</a></div></div>
+  </article>
+  <article class="p" data-c="#4a3fd6,#ffffff">
+    <h2 class="name"><a href="https://orbit.game-u.com/">Orbit</a></h2>
+    <div class="body"><a class="pic" href="https://orbit.game-u.com/" tabindex="-1"><img src="work-orbit.jpg" width="1200" height="750" alt="The Orbit sign-in page, with pictures of game courses behind it" loading="lazy"></a>
+    <div class="say"><p>The learning platform for GameU’s students. I work on the pages people use, connect them to the server and fix problems on the live site.</p><p><b>TypeScript, Python, FastAPI</b></p><a class="go" href="https://orbit.game-u.com/">orbit.game-u.com</a></div></div>
+  </article>
+  <article class="p" data-c="#a3d47d,#0a0a0a">
+    <h2 class="name"><a href="https://everleaf.de/">EverLeaf</a></h2>
+    <div class="body"><a class="pic" href="https://everleaf.de/" tabindex="-1"><img src="work-everleaf.jpg" width="1200" height="750" alt="The EverLeaf home page, in German, for sales and customer care services" loading="lazy"></a>
+    <div class="say"><p>A German company that does sales and customer care for other businesses. I built website features, job listings, application forms and content in several languages.</p><p><b>WordPress, PHP, Bootstrap, JavaScript</b></p><a class="go" href="https://everleaf.de/">everleaf.de</a></div></div>
+  </article>
+  <article class="p" data-c="#96242e,#ffffff">
+    <h2 class="name"><a href="https://patzina-lotz.com/">Patzina Lotz</a></h2>
+    <div class="body"><a class="pic" href="https://patzina-lotz.com/" tabindex="-1"><img src="work-patzina.jpg" width="1200" height="750" alt="The Patzina Lotz home page, in German, for a law firm" loading="lazy"></a>
+    <div class="say"><p>I built the whole website for this German law firm, which works on court cases and company law. It comes in more than one language.</p><p><b>WordPress, Elementor, WPML, PHP</b></p><a class="go" href="https://patzina-lotz.com/">patzina-lotz.com</a></div></div>
+  </article>
+</section>
+
+<section id="login" data-c="#0a0a0a,#ffffff">
+  <h2>Behind a login</h2>
+  <ul class="shut">
+    <li><h3>CYDEO learning platform</h3><p>Reusable page parts and course management tools, built with Angular and TypeScript.</p></li>
+    <li><h3>EverLeaf AI assistant</h3><p>Answers staff questions about work and days of leave.</p></li>
+    <li><h3>EverLeaf staff system</h3><p>Manages staff, bonuses and payroll tasks.</p></li>
+    <li><h3>Elkos booking system</h3><p>Handles bookings inside the company.</p></li>
   </ul>
-</div></section>
+</section>
 
-<section class="band plain" id="experience"><div class="in">
+<section id="experience" data-c="#ffffff,#0a0a0a">
   <h2>Experience</h2>
-  <ol class="jobs">
-    <li><p class="when">Jan 2025 – now</p><div><h3>Full-stack developer, part-time</h3><p class="org">EverLeaf BPO</p><ul><li>Helped build an AI assistant that answers staff questions, such as how many days of leave they have left.</li><li>Built a system for managing staff, bonuses and payroll tasks.</li><li>Built website features, job listings and application forms.</li></ul></div></li>
-    <li><p class="when">Jan 2025 – now</p><div><h3>Full-stack developer</h3><p class="org">AMK Solutions / GameU</p><ul><li>Build and look after features for GameU and Orbit.</li><li>Make interactive web tools and custom WordPress plugins.</li></ul></div></li>
-    <li><p class="when">Dec 2023 – Nov 2025</p><div><h3>Full-stack web developer</h3><p class="org">Elkos Group</p><ul><li>Worked on E-baa, an online shop built with Laravel: a new look, new features and links to other systems.</li><li>Built an internal booking system.</li></ul></div></li>
-    <li><p class="when">Apr 2021 – Oct 2023</p><div><h3>Front-end developer</h3><p class="org">CYDEO</p><ul><li>Built Angular components and course tools for a learning platform.</li></ul></div></li>
-  </ol>
-  <p class="early"><b>Before that:</b> independent web developer (2020–2021), WordPress at NextSEO (2020), React at Ornio AS (2019), Angular at UCX Market (2018–2019) and Fingermarket (2018), and web development at Nunforest (2017–2018).</p>
-</div></section>
+  <div class="time">
+    <div class="years" aria-hidden="true"><div><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+    <ol>
+      <li><div><h3>Full-stack developer, part-time</h3><p>EverLeaf BPO, Jan 2025 – now</p><p>Helped build an AI assistant that answers staff questions, such as how many days of leave they have left. Built a system for managing staff, bonuses and payroll tasks, and website features, job listings and application forms.</p></div><div class="track"><i style="--a:80;--b:100"></i></div></li>
+      <li><div><h3>Full-stack developer</h3><p>AMK Solutions / GameU, Jan 2025 – now</p><p>Build and look after features for GameU and Orbit. Make interactive web tools and custom WordPress plugins.</p></div><div class="track"><i style="--a:80;--b:100"></i></div></li>
+      <li><div><h3>Full-stack web developer</h3><p>Elkos Group, Dec 2023 – Nov 2025</p><p>Worked on E-baa, an online shop built with Laravel: a new look, new features and links to other systems. Built an internal booking system.</p></div><div class="track"><i style="--a:69.2;--b:89.2"></i></div></li>
+      <li><div><h3>Front-end developer</h3><p>CYDEO, Apr 2021 – Oct 2023</p><p>Built Angular components and course tools for a learning platform.</p></div><div class="track"><i style="--a:42.5;--b:68.3"></i></div></li>
+      <li class="old"><h3>Independent web developer, 2020–2021</h3><div class="track"><i style="--a:30;--b:50"></i></div></li>
+      <li class="old"><h3>WordPress at NextSEO, 2020</h3><div class="track"><i style="--a:30;--b:40"></i></div></li>
+      <li class="old"><h3>React at Ornio AS, 2019</h3><div class="track"><i style="--a:20;--b:30"></i></div></li>
+      <li class="old"><h3>Angular at UCX Market, 2018–2019</h3><div class="track"><i style="--a:10;--b:30"></i></div></li>
+      <li class="old"><h3>Angular at Fingermarket, 2018</h3><div class="track"><i style="--a:10;--b:20"></i></div></li>
+      <li class="old"><h3>Web development at Nunforest, 2017–2018</h3><div class="track"><i style="--a:0;--b:20"></i></div></li>
+    </ol>
+  </div>
+</section>
 
-<section class="band" id="skills"><div class="in">
+<section id="skills" data-c="#0a0a0a,#ffffff">
   <h2>What I work with</h2>
-  <div class="skills">
-    <div><h3>Front end</h3><ul class="tech"><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Angular</li><li>Redux</li><li>HTML</li><li>CSS and SCSS</li></ul></div>
-    <div><h3>Back end and data</h3><ul class="tech"><li>Node.js</li><li>Express</li><li>PHP</li><li>Laravel</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Prisma</li><li>Sequelize</li></ul></div>
-    <div><h3>Websites and delivery</h3><ul class="tech"><li>WordPress</li><li>ACF</li><li>Divi</li><li>Git</li><li>Playwright</li><li>AWS</li></ul></div>
-    <div><h3>AI</h3><ul class="tech"><li>AI assistants</li><li>Local models</li><li>Agents</li><li>Claude</li><li>ChatGPT</li></ul></div>
+  <div class="words">
+    <ul class="row"><li>React</li><li>Next.js</li><li>TypeScript</li></ul>
+    <ul class="row"><li>JavaScript</li><li>Angular</li><li>Redux</li></ul>
+    <ul class="row"><li>HTML</li><li>CSS</li><li>SCSS</li><li>Node.js</li></ul>
+    <ul class="row"><li>Express</li><li>PHP</li><li>Laravel</li></ul>
+    <ul class="row"><li>Python</li><li>FastAPI</li><li>MySQL</li></ul>
+    <ul class="row"><li>PostgreSQL</li><li>MongoDB</li></ul>
+    <ul class="row"><li>Prisma</li><li>Sequelize</li><li>Git</li></ul>
+    <ul class="row"><li>WordPress</li><li>ACF</li><li>Divi</li><li>AWS</li></ul>
+    <ul class="row"><li>Playwright</li><li>AI agents</li></ul>
+    <ul class="row"><li>Local models</li><li>Claude</li><li>ChatGPT</li></ul>
   </div>
-</div></section>
+</section>
 
-<section class="band plain" id="about"><div class="in">
+<section id="about" data-c="#ffffff,#0a0a0a">
   <h2>About me</h2>
-  <p>I’m Qendrim, a full-stack developer from Mitrovica, Kosovo. I work on both sides of a website: what people see, and the server and database behind it. I speak Albanian and English.</p>
+  <p class="big">I’m Qendrim, a full-stack developer from Mitrovica, Kosovo. I work on both sides of a website: what people see, and the server and database behind it. I speak Albanian and English.</p>
   <p>Want to talk about a project? Write to me on LinkedIn. My code is on GitHub.</p>
-  <div class="go"><a class="btn" href="https://www.linkedin.com/in/qendrim-sadiku-59837b121/">Message me on LinkedIn</a><a class="btn quiet" href="https://github.com/qendrim-sadiku">See my GitHub</a></div>
-</div></section>
+  <div class="links"><a href="https://www.linkedin.com/in/qendrim-sadiku-59837b121/"><span>Message me on LinkedIn</span></a><a href="https://github.com/qendrim-sadiku"><span>See my GitHub</span></a></div>
+</section>
 
-<section class="band" id="clip50"><div class="in two">
-  <div class="text">
-    <h2>Clip50</h2>
-    <p>It remembers the last 50 things you copied: texts, pictures and small files. Press Ctrl + Alt + V, pick one, and it’s pasted where you were typing.</p>
-    <div class="go"><a class="btn" href="https://qendrim-sadiku.github.io/clip50/">Try it and download</a><span>For Windows, Mac and Linux</span></div>
-  </div>
-  <div class="pair"><img class="win" src="clip-light.png" alt="The Clip50 list in a light theme" loading="lazy"><img class="win" src="clip-look.png" alt="Clip50’s settings for theme, color and size" loading="lazy"></div>
-</div></section>
-
-<section class="band plain" id="disk"><div class="in two flip">
-  <div><img class="win" src="disk-ask.png" alt="Disk Checker asking before it deletes: a game folder that a shortcut uses, and a download cache that is usually safe to delete" loading="lazy"></div>
-  <div class="text">
-    <h2>Disk Checker</h2>
-    <p>It shows what is filling up your PC. For every file and folder it says what it is, what uses it, and what happens if you delete it.</p>
-    <div class="go"><a class="btn" href="disk-checker/">Try it and download</a><span>For Windows</span></div>
-  </div>
-</div></section>
+<section class="apps" id="programs" aria-label="Free programs">
+  <article class="p" data-c="#ffb066,#0a0a0a">
+    <h2 class="name"><a href="https://qendrim-sadiku.github.io/clip50/">Clip50</a></h2>
+    <div class="body"><div class="duo"><span class="pic"><img src="clip-light.png" alt="The Clip50 list in a light theme" loading="lazy"></span><span class="pic"><img src="clip-look.png" alt="Clip50’s settings for theme, color and size" loading="lazy"></span></div>
+    <div class="say"><p>It remembers the last 50 things you copied: texts, pictures and small files. Press Ctrl + Alt + V, pick one, and it’s pasted where you were typing.</p><p><b>Free, for Windows, Mac and Linux</b></p><a class="go" href="https://qendrim-sadiku.github.io/clip50/">Try it and download</a></div></div>
+  </article>
+  <article class="p" data-c="#2fd9bb,#0a0a0a">
+    <h2 class="name"><a href="disk-checker/">Disk Checker</a></h2>
+    <div class="body"><a class="pic" href="disk-checker/" tabindex="-1"><img src="disk-ask.png" alt="Disk Checker asking before it deletes: a game folder that a shortcut uses, and a download cache that is safe to delete" loading="lazy"></a>
+    <div class="say"><p>It shows what is filling up your PC. For every file and folder it says what it is, what uses it, and what happens if you delete it.</p><p><b>Free, for Windows</b></p><a class="go" href="disk-checker/">Try it and download</a></div></div>
+  </article>
+</section>
 </main>
-<footer><span>Qendrim Sadiku</span><a href="https://qendrim-sadiku.github.io/clip50/">Clip50</a><a href="disk-checker/">Disk Checker</a><a href="https://github.com/qendrim-sadiku">GitHub</a><a href="https://www.linkedin.com/in/qendrim-sadiku-59837b121/">LinkedIn</a></footer>
+<footer><span>Qendrim Sadiku</span><a href="https://qendrim-sadiku.github.io/clip50/">Clip50</a><a href="disk-checker/">Disk Checker</a><a href="https://github.com/qendrim-sadiku">GitHub</a><a href="https://www.linkedin.com/in/qendrim-sadiku-59837b121/">LinkedIn</a><button class="stop" type="button">Stop motion</button></footer>
+
+<script>
+(()=>{
+const $=(s,e=document)=>[...e.querySelectorAll(s)],root=document.documentElement,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k;
+let store;try{store=localStorage}catch{}
+let still=store?.motion?store.motion=='off':matchMedia('(prefers-reduced-motion:reduce)').matches;
+let vw=root.clientWidth,vh=innerHeight,sy=scrollY,vel=0,last=0,time=0,ptr=null;
+
+// ---- small WebGL helper
+function gl2(cv,frag){
+  const g=cv.getContext('webgl2',{antialias:false});if(!g)return null;
+  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)&&!g.isContextLost())console.error(g.getShaderInfoLog(o));return o};
+  const p=g.createProgram();
+  g.attachShader(p,sh(g.VERTEX_SHADER,'#version 300 es\nout vec2 v;void main(){v=vec2(gl_VertexID&1,gl_VertexID>>1);gl_Position=vec4(v*2.-1.,0,1);v.y=1.-v.y;}'));
+  g.attachShader(p,sh(g.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;in vec2 v;out vec4 o;'+frag));
+  g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return null;g.useProgram(p);
+  const at={},u=n=>at[n]??=g.getUniformLocation(p,n);
+  g.bindTexture(g.TEXTURE_2D,g.createTexture());
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+  return{tex(src){g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,src);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.generateMipmap(g.TEXTURE_2D)},
+    f(n,...x){g['uniform'+x.length+'f'](u(n),...x)},v4(n,a){g.uniform4fv(u(n),a)},
+    draw(){g.viewport(0,0,cv.width,cv.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLE_STRIP,0,4)}};
+}
+
+// ---- first screen
+const head=$('header')[0],lines=$('#lines')[0],hero=gl2(lines,`
+uniform vec2 r,m;uniform float t,s,on,go,fat;uniform vec4 w[5];uniform sampler2D n;
+float ln(float x,float d){float f=abs(fract(x)-.5)*2.,a=fwidth(x)*1.4;return mix(smoothstep(1.-d-a,1.-d+a,f),d,smoothstep(.7,1.6,a));}
+vec2 bend(vec2 p,float c){
+  vec2 q=p;
+  q.y+=(sin(p.x*.0052+t*.5)*15.+sin(p.x*.012-t*.37+p.y*.006)*8.)*mix(9.,1.,go);
+  q.x+=sin(p.y*.011+t*.42)*7.*mix(14.,1.,go);
+  vec2 d=p-m;float R=min(r.x,r.y)*.2,b=exp(-dot(d,d)/(2.*R*R))*on;
+  float a=b*1.15;q-=d*b*(.5+c*.16);d=q-m;q=m+vec2(d.x*cos(a)-d.y*sin(a),d.x*sin(a)+d.y*cos(a));
+  for(int i=0;i<5;i++){vec2 e=p-w[i].xy;float l=length(e)+.01,k=l-w[i].z*520.;q+=e/l*sin(k*.045)*exp(-k*k/9000.)*(34.+c*12.)*exp(-w[i].z*1.5)*w[i].w;}
+  return q;}
+float ink(vec2 p,float c){
+  vec2 q=bend(p,c);float k=smoothstep(.35,.65,texture(n,(p+(q-p)*.8)/r).a);
+  return mix(ln(q.y/s,.36),ln((q.x*.9+q.y*.44)/s*.8-t*.35,fat),k);}
+void main(){vec2 p=v*r;vec3 c=1.-vec3(ink(p,-1.),ink(p,0.),ink(p,1.));o=vec4(mix(vec3(.04),vec3(1),c),1);}`);
+const waves=[];let hm=[0,0],hon=0,born=0,HW=0,HH=0;
+function nameMask(){
+  const c=document.createElement('canvas'),k=.75;HW=head.clientWidth;HH=head.clientHeight;c.width=HW*k;c.height=HH*k;
+  const x=c.getContext('2d'),top=$('nav')[0].offsetHeight,bot=$('.hi')[0].offsetTop,pad=HW*.035,gap=HH*.022,rowH=(bot-top-gap*3)/2;
+  x.scale(k,k);x.font='900 200px Anybody, "Arial Black", sans-serif';
+  ['QENDRIM','SADIKU'].forEach((w,i)=>{const b=x.measureText(w),bw=b.actualBoundingBoxLeft+b.actualBoundingBoxRight,bh=b.actualBoundingBoxAscent+b.actualBoundingBoxDescent;
+    x.save();x.translate(pad,top+gap+i*(rowH+gap));x.scale((HW-pad*2)/bw,rowH/bh);x.fillText(w,b.actualBoundingBoxLeft,b.actualBoundingBoxAscent);x.restore()});
+  const d=Math.min(devicePixelRatio||1,HW>1000?1.5:2);lines.width=HW*d;lines.height=HH*d;hero.tex(c);
+}
+function drawHero(dt){
+  const a=time-born,go=still?1:1-Math.pow(1-clamp(a/2.2),4);
+  const free=ptr&&ptr.y+sy<HH,tx=free?ptr.x:HW*(.5+.36*Math.sin(time*.43+.6)),ty=free?ptr.y+sy:HH*(.42+.26*Math.sin(time*.61));
+  const k=still?1:1-Math.exp(-dt*(free?9:2));hm[0]=mix(hm[0],tx,k);hm[1]=mix(hm[1],ty,k);hon=still?.0:mix(hon,free?1:HW>800?.5:.32,1-Math.exp(-dt*2));
+  const w=new Float32Array(20);waves.filter(x=>time-x[2]<4).slice(-5).forEach((x,i)=>w.set([x[0],x[1],time-x[2],still?0:1],i*4));
+  hero.f('r',HW,HH);hero.f('m',...hm);hero.f('t',still?2:time);hero.f('s',HW>1000?13:clamp(HW/50,6.5,13));hero.f('fat',HW>800?.8:.88);hero.f('on',hon);hero.f('go',go);hero.v4('w',w);hero.draw();
+}
+if(hero){head.classList.add('gl');head.addEventListener('pointerdown',e=>{if(!e.target.closest('a'))waves.push([e.clientX,e.clientY+sy,time])})}
+
+// ---- pictures: cut into strips that line up as they reach the middle
+const cut=`uniform sampler2D n;uniform float t,k,e,h,a;uniform vec2 m;
+vec4 px(vec2 u){vec2 b=step(vec2(0),u)*step(u,vec2(1));return texture(n,u)*b.x*b.y;}
+void main(){vec2 u=vec2(v.x*1.6-.3,v.y);float i=floor(u.y*28.),s=sin(i*2.4)*.6+sin(i*.83+1.)*.4;
+u.x+=s*k*.33+sin(u.y*8.+t*2.)*.07*k+sin(u.y*11.+t*4.)*e*.035+sin(i*2.4)*e*.02;
+vec2 d=(u-m)*vec2(a,1);float l=length(d);u-=d/(l+.03)*vec2(1./a,1)*sin(l*34.-t*7.)*exp(-l*4.5)*.045*h;
+float z=.025*k+abs(e)*.01+.012*h*exp(-l*4.);
+vec4 A=px(u+vec2(z,0)),B=px(u),C=px(u-vec2(z,0));o=vec4(A.r,B.g,C.b,max(A.a,max(B.a,C.a)));}`;
+const pics=$('.pic').map(el=>({el,img:$('img',el)[0],h:0,to:0,m:[.5,.5]}));
+pics.forEach(p=>{const mv=e=>{const b=p.el.getBoundingClientRect();p.m=[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height];p.to=1};
+  p.el.addEventListener('pointermove',mv);p.el.addEventListener('pointerdown',mv);['pointerleave','pointercancel'].forEach(n=>p.el.addEventListener(n,()=>p.to=0))});
+function drawPic(p,dt){
+  const b=p.el.getBoundingClientRect();
+  if(still||b.bottom<-80||b.top>vh+80||p.bad||!p.img.complete||!p.img.naturalWidth){p.el.classList.remove('live');return}
+  const mid=b.top+Math.min(b.height,vh)*.5,q=clamp((mid-vh*.7)/(vh*.55)),k=q*q;
+  p.h=mix(p.h,p.to,1-Math.exp(-dt*6));
+  if(k<.0005&&Math.abs(vel)<.03&&p.h<.01){p.el.classList.remove('live');return}
+  if(!p.g){p.cv=document.createElement('canvas');p.g=gl2(p.cv,cut);if(!p.g){p.bad=1;return}p.g.tex(p.img);p.el.append(p.cv)}
+  const d=Math.min(devicePixelRatio||1,1.25),W=Math.round(b.width*1.6*d),H=Math.round(b.height*d);if(p.cv.width!=W||p.cv.height!=H){p.cv.width=W;p.cv.height=H}
+  p.g.f('t',time);p.g.f('k',k);p.g.f('e',vel);p.g.f('h',p.h);p.g.f('a',b.width/b.height);p.g.f('m',...p.m);p.g.draw();p.el.classList.add('live');
+}
+
+// ---- type that stretches: widths are measured once at 100px
+const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;letter-spacing:-.02em';
+function widths(el){probe.textContent=el.textContent;return[50,75,100,125,150].map(w=>{probe.style.fontVariationSettings=`"wdth" ${w}`;return probe.getBoundingClientRect().width/100})}
+const adv=(a,w)=>{const i=Math.min(3,Math.floor((w-50)/25));return mix(a[i],a[i+1],(w-50)/25-i)};
+const solve=f=>{let a=-100,b=250;for(let i=0;i<16;i++){const c=(a+b)/2;f(c)>0?b=c:a=c}return a};
+const setW=(el,w)=>{w=Math.round(w*2)/2;if(el._w!=w){el._w=w;el.style.fontVariationSettings=`"wdth" ${w}`}};
+let names=[],rows=[];
+function measure(){
+  names=$('.name').map(el=>{el.append(probe);const a=widths(el.firstElementChild);probe.remove();const W=el.clientWidth,cap=clamp(vw*.15,64,230),fs=Math.min(cap,W/a[0]*.98);
+    el.style.fontSize=fs+'px';return{el,w:a[4]*fs<W?150:clamp(solve(c=>adv(a,clamp(c,50,150))*fs-W),50,150)}});
+  rows=$('.row').map(el=>{el.append(probe);const it=$('li',el).map(e=>({el:e,a:widths(e)}));probe.remove();const W=el.clientWidth,gap=.26*(it.length-1),fs=Math.min(150,W/(it.reduce((s,x)=>s+adv(x.a,82),0)+gap));
+    el.style.fontSize=fs+'px';return{el,it,fs,W:W-gap*fs}});
+}
+function type(){
+  for(const n of names){const b=n.el.getBoundingClientRect();if(b.bottom<-50||b.top>vh+50)continue;
+    const q=still?1:clamp((vh*1.02-b.top)/(vh*.55));setW(n.el,mix(50,n.w,1-Math.pow(1-q,3)))}
+  rows.forEach((r,i)=>{const b=r.el.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;
+    const near=ptr?Math.exp(-Math.pow((ptr.y-(b.top+b.height/2))/(b.height*1.5),2)):0,ix=b.width*(.5+.55*Math.sin(time*.7+i*.55)),px=ptr?ptr.x-b.left:0;
+    let x=0;const g=r.it.map(o=>{const c=o.c??b.width*(x+++.5)/r.it.length,s=b.width*.2;return still?0:mix(.65*Math.exp(-Math.pow((c-ix)/s,2)),1.25*Math.exp(-Math.pow((c-px)/s,2)),near)});
+    const f=c=>r.it.reduce((s,o,j)=>s+adv(o.a,clamp(c+g[j]*80,66,150))*r.fs,0)-r.W,c=solve(f);
+    let pos=0;r.it.forEach((o,j)=>{const w=clamp(c+g[j]*80,66,150),W=adv(o.a,w)*r.fs;o.cur=mix(o.cur??w,w,still?1:.16);setW(o.el,o.cur);o.c=pos+W/2;pos+=W+.26*r.fs})});
+}
+
+// ---- the page takes the color of what you're looking at
+const zones=$('[data-c]');let zone;
+function color(){let z=null;for(const e of zones)if(e.getBoundingClientRect().top<vh*.42)z=e;
+  if(z!=zone){zone=z;const[a,b]=(z?.dataset.c||'#ffffff,#0a0a0a').split(',');root.style.setProperty('--bg',a);root.style.setProperty('--fg',b)}}
+
+let need=true;
+function frame(now){
+  requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+  const y=scrollY,moved=y!=sy;vel=mix(vel,clamp((y-sy)/dt/2600,-1.6,1.6),1-Math.exp(-dt*9));if(Math.abs(vel)<.004)vel=0;sy=y;
+  if(moved||need)color();
+  if(still&&!moved&&!need)return;
+  if(!still)time+=dt;
+  if(hero&&HW&&sy<HH)drawHero(dt);
+  pics.forEach(p=>drawPic(p,dt));type();need=false;
+}
+function motion(){root.classList.toggle('still',still);$('.stop').forEach(b=>b.textContent=still?'Start motion':'Stop motion');need=true}
+$('.stop').forEach(b=>b.onclick=()=>{still=!still;if(store)store.motion=still?'off':'on';motion()});
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse')ptr={x:e.clientX,y:e.clientY}});
+root.addEventListener('pointerleave',()=>ptr=null);
+function size(){vw=root.clientWidth;vh=innerHeight;measure();if(hero&&(HW!=head.clientWidth||HH!=head.clientHeight))nameMask();need=true}
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(size,120)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{threshold:.3});
+$('.time li').forEach(e=>{e.classList.add('wait');io.observe(e)});
+motion();
+Promise.race([document.fonts.load('900 100px Anybody'),new Promise(r=>setTimeout(r,2500))]).finally(()=>{size();requestAnimationFrame(frame)});
+document.fonts.ready.then(()=>{HW=0;size()});
+})();
+</script>
 </body>
 </html>
