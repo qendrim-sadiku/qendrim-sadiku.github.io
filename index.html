@@ -12,83 +12,124 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap">
 <style>
-:root{color-scheme:light;--ink:#141414;--soft:#666;--line:#dedede;--tile:#f1f1f1}
+:root{color-scheme:light;--ink:#141414;--soft:#626262;--line:#dcdcdc;--deep:#0c3a30;--pale:#eef6ef;--pad:clamp(20px,4vw,64px)}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:#fff;color:var(--ink);font:400 clamp(17px,1.3vw,20px)/1.5 "General Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:#fff;color:var(--ink);font:400 clamp(17px,1.25vw,20px)/1.5 "General Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{overflow:clip}
 ul,ol{list-style:none}
 img{display:block;width:100%;height:auto}
 h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.04}
-h2{font-size:clamp(30px,3.4vw,54px);text-wrap:balance}
-nav,.in{width:100%;max-width:1520px;margin-inline:auto;padding-inline:clamp(20px,4vw,64px)}
-:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:3px}
-a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:#a5a5a5}
-a:hover{text-decoration-color:currentColor}
+h2{font-size:clamp(32px,4vw,64px);text-wrap:balance}
+nav,.in{width:100%;max-width:1520px;margin-inline:auto;padding-inline:var(--pad)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:3px}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+a:hover{text-decoration-thickness:2px}
+.nb{white-space:nowrap}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:500;line-height:1.2;padding:16px 26px;border-radius:12px;text-decoration:none}.btn:hover{background:#3a3a3a}
 
+/* Top: one coloured area with real work coming in from the side */
+.hero{background:var(--deep);color:var(--pale);overflow:hidden}
+.hero .btn{background:var(--pale);color:var(--deep)}.hero .btn:hover{background:#fff}
 nav{display:flex;gap:clamp(18px,2.4vw,36px);padding-block:12px}
 nav a{padding-block:10px;white-space:nowrap;text-decoration:none}nav a:hover{text-decoration:underline}
 nav a:first-child{margin-right:auto;font-weight:500}
-.nb{white-space:nowrap}
+.hello{position:relative;display:grid;align-items:center;min-height:min(80vh,820px,62vw);padding-block:clamp(40px,7vh,90px)}
+.hello>div:first-child{display:grid;gap:clamp(22px,3.4vh,36px);justify-items:start;max-width:min(52vw,800px)}
+h1{font-size:clamp(37px,4.7vw,78px);line-height:1.06;text-wrap:pretty}
+.hello p{font-size:clamp(18px,1.5vw,23px);opacity:.85}
+.art{position:absolute;left:62%;top:9%;width:min(56vw,900px)}
+.win{border-radius:14px}
+.ph{border-radius:clamp(14px,1.5vw,24px);border:clamp(4px,.45vw,7px) solid #141414;background:#141414}
+.art .ph{position:absolute;width:29%;left:-7%;top:34%}
 
-.hello{padding-block:clamp(56px,11vh,130px) clamp(64px,11vh,130px)}
-h1{font-size:clamp(36px,5vw,84px);max-width:15em;line-height:1.08;text-wrap:pretty}
-.hello p{margin-top:clamp(28px,4vh,48px);color:var(--soft);font-size:clamp(18px,1.6vw,24px)}.hello p a{color:var(--ink)}
+/* Projects: a tile each, in a colour from the project itself */
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.5vw,24px);padding-top:clamp(20px,4vw,64px)}
+.t{--p:clamp(24px,2.7vw,46px);background:var(--bg);color:var(--fg);border-radius:clamp(16px,1.6vw,26px);padding:var(--p);overflow:hidden;display:flex;flex-direction:column;gap:clamp(28px,3vw,48px)}
+.tx{display:grid;gap:14px;justify-items:start;align-content:start}
+.tx p{max-width:33em}.tx .soft{color:inherit;opacity:.88}
+.t h2,.t h3{font-size:clamp(30px,3.3vw,54px)}
+.full{grid-column:1/-1}.w7{grid-column:span 7}.w5{grid-column:span 5}
+.pic{--m:calc(clamp(8px,.9vw,14px) - var(--p));position:relative;margin:auto var(--m) var(--m)}
+.pic .shot{display:block;height:clamp(230px,27vw,440px);border-radius:clamp(9px,.9vw,14px);overflow:hidden}
+.pic .shot img{height:100%;object-fit:cover;object-position:0 0}
+.pic .ph{position:absolute;width:clamp(104px,23%,200px);right:7%;top:24%}
+@media(min-width:861px){
+.full{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center}
+.full .pic{margin:var(--m) var(--m) var(--m) 0}.full .shot{height:clamp(300px,37vw,600px)}
+.full .ph{width:24%;top:27%;right:5%}
+.flip .tx{order:2}.flip{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}.flip .pic{margin:var(--m) 0 var(--m) var(--m)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.shot img{transition:opacity .2s}.shot:hover img{opacity:.88}}
 
-.pr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,96px);align-items:center;padding-bottom:clamp(72px,8vw,130px)}
-.pr>div{display:grid;gap:16px;justify-items:start}.pr p{max-width:31em}
-.soft{color:var(--soft)}
-.shot{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sec{padding-block:clamp(80px,10vw,160px)}
+.sec h2{margin-bottom:clamp(32px,4vw,64px)}
+.rows>li{border-top:1px solid var(--line);padding-block:clamp(18px,1.7vw,28px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,11fr);gap:4px clamp(20px,3vw,48px)}
+.rows p{font-size:clamp(20px,1.9vw,30px);line-height:1.35;letter-spacing:-.015em}
+.rows h3{font-size:inherit;letter-spacing:0;font-weight:400;line-height:1.5;color:var(--soft)}
 
-.sec{padding-block:clamp(80px,11vw,180px)}
-.sec h2{margin-bottom:clamp(32px,4.5vw,72px)}
-.rows>li{border-top:1px solid var(--line);padding-block:clamp(20px,1.9vw,30px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,6fr);gap:4px clamp(20px,3vw,48px)}
-.rows h3{font-size:clamp(20px,1.6vw,25px);line-height:1.25;letter-spacing:-.015em}
-.rows.two>li{grid-template-columns:minmax(0,4fr) minmax(0,11fr)}
-.two p{font-size:clamp(20px,1.9vw,30px);line-height:1.35;letter-spacing:-.015em}
-.two h3{font-size:inherit;letter-spacing:0;font-weight:400;line-height:1.5;color:var(--soft)}
-.rows .small{padding-block:12px}.rows .small h3{font-size:inherit;font-weight:400;letter-spacing:0;line-height:1.5}
+/* Experience: every job sits on the same ten years */
+.jobs{--cols:minmax(0,4fr) minmax(0,5fr) minmax(0,6fr)}
+.jobs>li{display:grid;grid-template-columns:var(--cols);gap:0 clamp(20px,3vw,48px);border-top:1px solid var(--line);align-items:center}
+.jobs>li>:not(.track){padding-block:clamp(18px,1.7vw,28px)}
+.jobs h3{font-size:clamp(20px,1.7vw,27px);line-height:1.25;letter-spacing:-.015em}
+.jobs .soft{color:var(--soft)}
+.years{border:0!important;color:var(--soft);font-size:15px}.years div{grid-column:3;display:grid;grid-template-columns:repeat(10,1fr);padding-block:0 10px!important}
+.track{grid-column:3;position:relative;align-self:stretch;min-height:44px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%)}
+.track i{position:absolute;top:50%;height:clamp(22px,2vw,32px);transform:translateY(-50%);background:#8d9a95;border-radius:7px}
+.jobs .small>:not(.track){padding-block:11px;grid-column:1/3;display:flex;justify-content:space-between;gap:20px}
+.jobs .small h3{font-size:inherit;font-weight:400;letter-spacing:0;line-height:1.5}
 
-.talk p{font-size:clamp(22px,2.3vw,36px);line-height:1.35;letter-spacing:-.02em;max-width:26em;text-wrap:pretty}
-.talk .links{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:28px}
+.band{background:var(--deep);color:var(--pale)}
+.band .rows>li{border-color:#ffffff2e}.band .rows h3{color:inherit;opacity:.75}
+.band .rows p{font-size:clamp(23px,2.7vw,44px);line-height:1.22;letter-spacing:-.025em}
 
-.free{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,40px)}
-.free article{display:grid;gap:14px;justify-items:start;align-content:start}
-.free h3{font-size:clamp(26px,2.4vw,38px);margin-top:10px}
-.tile{justify-self:stretch;aspect-ratio:4/3;background:var(--tile);border-radius:clamp(12px,1vw,16px);display:flex;justify-content:center;align-items:center;gap:4%;padding:0 7%;overflow:hidden}
-.tile img{border-radius:8px}
-.tile .a{width:40%}.tile .b{width:40%}
-footer{color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;padding-block:28px 40px}footer span{margin-right:auto}
+.talk p{font-size:clamp(25px,3.1vw,50px);line-height:1.2;letter-spacing:-.03em;max-width:23em;text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:clamp(28px,3vw,44px)}
+
+.free{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.5vw,24px)}
+.clips{display:flex;gap:4%;align-items:flex-start;margin:auto 0 0}.clips img{width:48%;border-radius:10px}.clips .b{margin-top:7%}
+.ask img{border-radius:clamp(9px,.9vw,14px)}
+footer{background:var(--deep);color:var(--pale)}footer .in{display:flex;flex-wrap:wrap;gap:4px 30px;padding-block:28px}footer a,footer span{padding-block:8px}footer span{margin-right:auto}
 
 @media(max-width:860px){
-.pr{grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:72px}.pr>div{gap:12px}.pr .shot{order:-1}
-.rows>li,.rows.two>li{grid-template-columns:minmax(0,1fr)}
-.free{grid-template-columns:minmax(0,1fr);gap:56px}
+.hello{min-height:0;padding-bottom:0}.hello>div:first-child{max-width:none}
+.art{position:relative;left:auto;top:auto;width:112%;margin-top:44px;height:clamp(230px,58vw,470px)}.art .ph{left:4%;top:18%;width:32%}.win{margin-left:18%}
+.full,.w7,.w5{grid-column:1/-1}.pic .shot{height:auto;aspect-ratio:8/5.4}.pic .ph{width:25%;top:20%;right:6%}
+.rows>li{grid-template-columns:minmax(0,1fr)}
+.jobs>li,.jobs>li.years{grid-template-columns:minmax(0,1fr)}.jobs>li>:not(.track){padding-bottom:0}.jobs>li:not(.years){padding-bottom:20px}
+.track,.years div{grid-column:1}.years div{padding-bottom:8px!important}.years span:nth-child(even){visibility:hidden}.track{margin-top:14px;min-height:26px}
+.jobs .small>:not(.track){grid-column:1;padding-block:14px 0}
+.free{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){nav .far{display:none}footer span{width:100%}}
 </style>
 </head>
-<body>
+<body id="top">
+<div class="hero">
 <nav><a href="#top">Qendrim Sadiku</a><a href="#work">Projects</a><a class="far" href="#experience">Experience</a><a href="#about">About</a><a class="far" href="#programs">Programs</a></nav>
-<main id="top">
 <header class="in hello">
-  <h1>I’m Qendrim, a <span class="nb">full-stack</span> developer. I build websites, web apps, AI tools and small, free programs.</h1>
-  <p>9+ years of experience, working from Mitrovica, Kosovo. <a href="#work">See my projects</a></p>
+  <div><h1>I’m Qendrim, a <span class="nb">full-stack</span> developer. I build websites, web apps, AI tools and small, free programs.</h1>
+  <p>9+ years of experience, working from Mitrovica, Kosovo.</p>
+  <a class="btn" href="#work">See my projects</a></div>
+  <div class="art" aria-hidden="true"><img class="win" src="work-gameu.jpg" alt=""><img class="ph" src="phone-rent.jpg" alt=""></div>
 </header>
+</div>
+<main>
 
-<section class="in" id="work" aria-label="Projects">
-    <article class="pr"><div><h2>Rentwheels</h2><p>A demo marketplace where people rent cars from owners nearby. It has bookings, messages, driver rides and an admin area, in English and Albanian.</p><p class="soft">Next.js, TypeScript, PostgreSQL, Prisma, Tailwind CSS</p><a href="https://rentwheels-alpha.vercel.app/">rentwheels-alpha.vercel.app</a></div>
-      <a class="shot" href="https://rentwheels-alpha.vercel.app/" tabindex="-1"><img src="work-rent.jpg" width="1200" height="750" alt="The Rentwheels home page, with a search for cars by city and date"></a></article>
-    <article class="pr"><div><h2>E-baa</h2><p>An online shop from Kosovo for home goods and electronics. I helped give it a new look, added features and connected it to other systems.</p><p class="soft">Laravel, PHP, REST APIs</p><a href="https://e-baa.com/">e-baa.com</a></div>
-      <a class="shot" href="https://e-baa.com/" tabindex="-1"><img src="work-ebaa.jpg" width="1200" height="750" alt="The E-baa home page, in Albanian, with product groups and a holiday offer"></a></article>
-    <article class="pr"><div><h2>GameU</h2><p>Online classes in game design, coding and digital art. I write custom WordPress plugins for it, such as the event calendars and the instructor pages, and helped move it from Divi 4 to Divi 5.</p><p class="soft">WordPress, PHP, Divi, JavaScript</p><a href="https://www.game-u.com/">game-u.com</a></div>
-      <a class="shot" href="https://www.game-u.com/" tabindex="-1"><img src="work-gameu.jpg" width="1200" height="750" alt="The GameU home page, for online game design and coding classes"></a></article>
-    <article class="pr"><div><h2>Orbit by GameU</h2><p>The learning platform for GameU’s students. I work on the pages people use, connect them to the server and fix problems on the live site.</p><p class="soft">TypeScript, Python, FastAPI</p><a href="https://orbit.game-u.com/">orbit.game-u.com</a></div>
-      <a class="shot" href="https://orbit.game-u.com/" tabindex="-1"><img src="work-orbit.jpg" width="1200" height="750" alt="The Orbit sign-in page, with pictures of game courses behind it"></a></article>
-    <article class="pr"><div><h2>EverLeaf</h2><p>A German company that does sales and customer care for other businesses. I built website features, job listings, application forms and content in several languages.</p><p class="soft">WordPress, PHP, Bootstrap, JavaScript</p><a href="https://everleaf.de/">everleaf.de</a></div>
-      <a class="shot" href="https://everleaf.de/" tabindex="-1"><img src="work-everleaf.jpg" width="1200" height="750" alt="The EverLeaf home page, in German, for sales and customer care services"></a></article>
-    <article class="pr"><div><h2>Patzina Lotz</h2><p>I built the whole website for this German law firm, which works on court cases and company law. It comes in more than one language.</p><p class="soft">WordPress, Elementor, WPML, PHP</p><a href="https://patzina-lotz.com/">patzina-lotz.com</a></div>
-      <a class="shot" href="https://patzina-lotz.com/" tabindex="-1"><img src="work-patzina.jpg" width="1200" height="750" alt="The Patzina Lotz home page, in German, for a law firm"></a></article>
+<section class="in tiles" id="work" aria-label="Projects">
+  <article class="t full" style="--bg:#b93820;--fg:#fff"><div class="tx"><h2>Rentwheels</h2><p>A demo marketplace where people rent cars from owners nearby. It has bookings, messages, driver rides and an admin area, in English and Albanian.</p><p class="soft">Next.js, TypeScript, PostgreSQL, Prisma, Tailwind CSS</p><a href="https://rentwheels-alpha.vercel.app/">rentwheels-alpha.vercel.app</a></div>
+    <div class="pic"><a class="shot" href="https://rentwheels-alpha.vercel.app/" tabindex="-1"><img src="work-rent.jpg" width="1200" height="750" alt="The Rentwheels home page, with a search for cars by city and date"></a></div></article>
+  <article class="t w7" style="--bg:#b9dbf5;--fg:#141414"><div class="tx"><h2>E-baa</h2><p>An online shop from Kosovo for home goods and electronics. I helped give it a new look, added features and connected it to other systems.</p><p class="soft">Laravel, PHP, REST APIs</p><a href="https://e-baa.com/">e-baa.com</a></div>
+    <div class="pic"><a class="shot" href="https://e-baa.com/" tabindex="-1"><img src="work-ebaa.jpg" width="1200" height="750" alt="The E-baa home page, in Albanian, with product groups and a holiday offer"></a></div></article>
+  <article class="t w5" style="--bg:#45204f;--fg:#fff"><div class="tx"><h2>GameU</h2><p>Online classes in game design, coding and digital art. I write custom WordPress plugins for it, such as the event calendars and the instructor pages, and helped move it from Divi 4 to Divi 5.</p><p class="soft">WordPress, PHP, Divi, JavaScript</p><a href="https://www.game-u.com/">game-u.com</a></div>
+    <div class="pic"><a class="shot" href="https://www.game-u.com/" tabindex="-1"><img src="work-gameu.jpg" width="1200" height="750" alt="The GameU home page, for online game design and coding classes"></a></div></article>
+  <article class="t w5" style="--bg:#d6cffa;--fg:#141414"><div class="tx"><h2>Orbit by GameU</h2><p>The learning platform for GameU’s students. I work on the pages people use, connect them to the server and fix problems on the live site.</p><p class="soft">TypeScript, Python, FastAPI</p><a href="https://orbit.game-u.com/">orbit.game-u.com</a></div>
+    <div class="pic"><a class="shot" href="https://orbit.game-u.com/" tabindex="-1"><img src="work-orbit.jpg" width="1200" height="750" alt="The Orbit sign-in page, with pictures of game courses behind it"></a></div></article>
+  <article class="t w7" style="--bg:#a8d38c;--fg:#141414"><div class="tx"><h2>EverLeaf</h2><p>A German company that does sales and customer care for other businesses. I built website features, job listings, application forms and content in several languages.</p><p class="soft">WordPress, PHP, Bootstrap, JavaScript</p><a href="https://everleaf.de/">everleaf.de</a></div>
+    <div class="pic"><a class="shot" href="https://everleaf.de/" tabindex="-1"><img src="work-everleaf.jpg" width="1200" height="750" alt="The EverLeaf home page, in German, for sales and customer care services"></a><img class="ph" src="phone-everleaf.jpg" width="520" height="990" alt="EverLeaf on a phone"></div></article>
+  <article class="t full flip" style="--bg:#6d1f2d;--fg:#fff"><div class="tx"><h2>Patzina Lotz</h2><p>I built the whole website for this German law firm, which works on court cases and company law. It comes in more than one language.</p><p class="soft">WordPress, Elementor, WPML, PHP</p><a href="https://patzina-lotz.com/">patzina-lotz.com</a></div>
+    <div class="pic"><a class="shot" href="https://patzina-lotz.com/" tabindex="-1"><img src="work-patzina.jpg" width="1200" height="750" alt="The Patzina Lotz home page, in German, for a law firm"></a></div></article>
 </section>
 
 <section class="in sec">
@@ -103,21 +144,22 @@ footer{color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;pa
 
 <section class="in sec" id="experience" style="padding-top:0">
   <h2>Experience</h2>
-  <ol class="rows">
-    <li><p class="soft">Jan 2025 – now</p><div><h3>EverLeaf BPO</h3><p class="soft">Full-stack developer, part-time</p></div><p>Helped build an AI assistant that answers staff questions, such as how many days of leave they have left. Built a system for managing staff, bonuses and payroll tasks, and website features, job listings and application forms.</p></li>
-    <li><p class="soft">Jan 2025 – now</p><div><h3>AMK Solutions / GameU</h3><p class="soft">Full-stack developer</p></div><p>Build and look after features for GameU and Orbit. Make interactive web tools and custom WordPress plugins.</p></li>
-    <li><p class="soft">Dec 2023 – Nov 2025</p><div><h3>Elkos Group</h3><p class="soft">Full-stack web developer</p></div><p>Worked on E-baa, an online shop built with Laravel: a new look, new features and links to other systems. Built an internal booking system.</p></li>
-    <li><p class="soft">Apr 2021 – Oct 2023</p><div><h3>CYDEO</h3><p class="soft">Front-end developer</p></div><p>Built Angular components and course tools for a learning platform.</p></li>
-    <li class="small"><p class="soft">2020 – 2021</p><h3>Independent web developer</h3></li>
-    <li class="small"><p class="soft">2020</p><h3>NextSEO, WordPress</h3></li>
-    <li class="small"><p class="soft">2019</p><h3>Ornio AS, React</h3></li>
-    <li class="small"><p class="soft">2018 – 2019</p><h3>UCX Market, Angular</h3></li>
-    <li class="small"><p class="soft">2018</p><h3>Fingermarket, Angular</h3></li>
-    <li class="small"><p class="soft">2017 – 2018</p><h3>Nunforest, web development</h3></li>
+  <ol class="jobs">
+    <li class="years" aria-hidden="true"><div><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></li>
+    <li><div><h3>EverLeaf BPO</h3><p>Full-stack developer, part-time</p><p class="soft">Jan 2025 – now</p></div><p>Helped build an AI assistant that answers staff questions, such as how many days of leave they have left. Built a system for managing staff, bonuses and payroll tasks, and website features, job listings and application forms.</p><div class="track" aria-hidden="true"><i style="left:80%;width:20%;background:#4f8f3a"></i></div></li>
+    <li><div><h3>AMK Solutions / GameU</h3><p>Full-stack developer</p><p class="soft">Jan 2025 – now</p></div><p>Build and look after features for GameU and Orbit. Make interactive web tools and custom WordPress plugins.</p><div class="track" aria-hidden="true"><i style="left:80%;width:20%;background:#7a3a8c"></i></div></li>
+    <li><div><h3>Elkos Group</h3><p>Full-stack web developer</p><p class="soft">Dec 2023 – Nov 2025</p></div><p>Worked on E-baa, an online shop built with Laravel: a new look, new features and links to other systems. Built an internal booking system.</p><div class="track" aria-hidden="true"><i style="left:69.2%;width:20%;background:#3f8fce"></i></div></li>
+    <li><div><h3>CYDEO</h3><p>Front-end developer</p><p class="soft">Apr 2021 – Oct 2023</p></div><p>Built Angular components and course tools for a learning platform.</p><div class="track" aria-hidden="true"><i style="left:42.5%;width:25.8%;background:#b93820"></i></div></li>
+    <li class="small"><div><h3>Independent web developer</h3><p class="soft">2020 – 2021</p></div><div class="track" aria-hidden="true"><i style="left:30%;width:20%"></i></div></li>
+    <li class="small"><div><h3>NextSEO, WordPress</h3><p class="soft">2020</p></div><div class="track" aria-hidden="true"><i style="left:30%;width:10%"></i></div></li>
+    <li class="small"><div><h3>Ornio AS, React</h3><p class="soft">2019</p></div><div class="track" aria-hidden="true"><i style="left:20%;width:10%"></i></div></li>
+    <li class="small"><div><h3>UCX Market, Angular</h3><p class="soft">2018 – 2019</p></div><div class="track" aria-hidden="true"><i style="left:10%;width:20%"></i></div></li>
+    <li class="small"><div><h3>Fingermarket, Angular</h3><p class="soft">2018</p></div><div class="track" aria-hidden="true"><i style="left:10%;width:10%"></i></div></li>
+    <li class="small"><div><h3>Nunforest, web development</h3><p class="soft">2017 – 2018</p></div><div class="track" aria-hidden="true"><i style="left:0%;width:20%"></i></div></li>
   </ol>
 </section>
 
-<section class="in sec" id="skills" style="padding-top:0">
+<section class="band" id="skills"><div class="in sec">
   <h2>What I work with</h2>
   <ul class="rows two">
     <li><h3>Front end</h3><p>React, Next.js, TypeScript, JavaScript, Angular, Redux, HTML, CSS, SCSS</p></li>
@@ -125,21 +167,21 @@ footer{color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;pa
     <li><h3>Websites and delivery</h3><p>WordPress, ACF, Divi, Git, Playwright, AWS</p></li>
     <li><h3>AI</h3><p>AI assistants, local models, agents, Claude, ChatGPT</p></li>
   </ul>
-</section>
+</div></section>
 
-<section class="in sec talk" id="about" style="padding-block:0">
+<section class="in sec talk" id="about" style="padding-bottom:0">
   <h2>About me</h2>
   <p>I work on both sides of a website: what people see, and the server and database behind it. I speak Albanian and English. Want to talk about a project?</p>
-  <div class="links"><a href="https://www.linkedin.com/in/qendrim-sadiku-59837b121/">Write to me on LinkedIn</a><a href="https://github.com/qendrim-sadiku">See my GitHub</a></div>
+  <div class="links"><a class="btn" href="https://www.linkedin.com/in/qendrim-sadiku-59837b121/">Write to me on LinkedIn</a><a href="https://github.com/qendrim-sadiku">See my GitHub</a></div>
 </section>
 
 <section class="in sec" id="programs">
   <h2>Free programs</h2>
   <div class="free">
-    <article><div class="tile"><img class="a" src="clip-light.png" alt="The Clip50 list in a light theme" loading="lazy"><img class="b" src="clip-look.png" alt="Clip50’s settings for theme, color and size" loading="lazy"></div>
-      <h3>Clip50</h3><p>It remembers the last 50 things you copied: texts, pictures and small files. Press Ctrl + Alt + V, pick one, and it’s pasted where you were typing.</p><p class="soft">For Windows, Mac and Linux</p><a href="https://qendrim-sadiku.github.io/clip50/">Try it and download</a></article>
-    <article><div class="tile"><img class="c" src="disk-ask.png" alt="Disk Checker asking before it deletes: a game folder that a shortcut uses, and a download cache that is safe to delete" loading="lazy"></div>
-      <h3>Disk Checker</h3><p>It shows what is filling up your PC. For every file and folder it says what it is, what uses it, and what happens if you delete it.</p><p class="soft">For Windows</p><a href="disk-checker/">Try it and download</a></article>
+    <article class="t" style="--bg:#f4ad4e;--fg:#141414"><div class="tx"><h3>Clip50</h3><p>It remembers the last 50 things you copied: texts, pictures and small files. Press Ctrl + Alt + V, pick one, and it’s pasted where you were typing.</p><p class="soft">For Windows, Mac and Linux</p><a href="https://qendrim-sadiku.github.io/clip50/">Try it and download</a></div>
+      <div class="pic clips"><img class="a" src="clip-light.png" alt="The Clip50 list in a light theme" loading="lazy"><img class="b" src="clip-look.png" alt="Clip50’s settings for theme, color and size" loading="lazy"></div></article>
+    <article class="t" style="--bg:#4fdac7;--fg:#141414"><div class="tx"><h3>Disk Checker</h3><p>It shows what is filling up your PC. For every file and folder it says what it is, what uses it, and what happens if you delete it.</p><p class="soft">For Windows</p><a href="disk-checker/">Try it and download</a></div>
+      <div class="pic ask"><img class="c" src="disk-ask.png" alt="Disk Checker asking before it deletes: a game folder that a shortcut uses, and a download cache that is safe to delete" loading="lazy"></div></article>
   </div>
 </section>
 </main>
