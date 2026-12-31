@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Disk Checker</title>
+<meta name="viewport" content="width=device-width">
+<meta name="description" content="Disk Checker is a free Windows program that shows what takes the most space on your PC, what each file is, and what happens if you delete it.">
+<meta property="og:title" content="Disk Checker">
+<meta property="og:description" content="See what is filling up your PC, and what happens if you delete it. Free, for Windows.">
+<meta property="og:image" content="https://qendrim-sadiku.github.io/disk-checker/disk-checker.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14211f;--soft:#52625f;--rule:#dce4e2;--panel:#eef3f2;--main:#0f6e66;--teal:#2dd4bf;--amber:#f5b250;--night:#0f141a;--side:#141b23;--card:#1c252f;--hover:#24303c;--line:#2a3643;--text:#e6edf3;--dim:#92a0ae;--red:#d64545;--blue:#78acfa;--pink:#f47070}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,60px)}
+h2{font-size:clamp(28px,3.2vw,40px)}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
+p{margin:0;max-width:60ch;color:var(--soft)}
+p b{color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+.in{max-width:1200px;margin:auto}
+.band,.top,nav,footer{padding-inline:max(20px,5vw,(100vw - 1200px)/2)}
+.band{padding-block:clamp(56px,8vw,104px)}
+nav{display:flex;align-items:center;gap:8px 28px;padding-block:14px}
+nav a{padding:10px 0;text-decoration:none;font-weight:500;font-size:16px}
+nav a:hover,footer a:hover{color:var(--main)}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-right:auto}
+nav img{width:32px;height:32px}
+.top{padding-block:clamp(28px,5vw,64px) clamp(56px,8vw,104px)}
+.say{display:grid;gap:18px;justify-items:center;text-align:center;margin-bottom:clamp(32px,5vw,56px)}
+.say p{font-size:clamp(17px,1.6vw,20px);max-width:52ch}
+.btn{display:inline-block;background:var(--main);color:#fff;font-weight:600;line-height:1.2;padding:15px 24px;border-radius:10px;text-decoration:none}
+.btn:hover{background:#0b5750}
+.hint{display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between;align-items:center;margin-top:14px;font-size:15px;color:var(--soft)}
+.hint button{background:none;border:0;padding:10px 0;color:var(--main);font-weight:600}
+.hint button:hover{text-decoration:underline}
+
+/* The app, drawn with its own colours */
+.app{position:relative;background:var(--night);color:var(--text);border-radius:12px;box-shadow:0 24px 56px -12px #14211f59;font:14.5px/1.35 "Segoe UI",Figtree,sans-serif;overflow:hidden}
+.app :focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.bar{display:flex;align-items:center;height:36px;padding-left:14px;font-size:12.5px;background:#0b0f14;color:var(--dim);gap:9px}
+.bar img{width:16px;height:16px}
+.bar svg{margin-left:auto;width:120px;height:36px}
+.cols{display:grid;grid-template-columns:212px minmax(0,1fr) 286px;grid-template-rows:minmax(0,1fr);height:640px}
+.side{background:var(--side);padding:14px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side b.t{display:flex;gap:9px;align-items:center;font-size:18px;margin-bottom:12px}
+.side b.t img{width:34px;height:34px}
+.cap{font-size:11px;color:var(--dim);margin:8px 0 4px;display:block}
+.drive{background:var(--card);border:1px solid transparent;border-radius:8px;padding:9px 12px;text-align:left;display:block;width:100%}
+.drive.on{border-color:var(--teal)}
+.drive span{display:flex;justify-content:space-between}
+.drive small{color:var(--dim);font-size:12px}
+.track{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.track i{display:block;height:100%;background:var(--c,var(--teal));border-radius:3px}
+.place{background:none;border:0;border-radius:6px;padding:7px 10px;text-align:left}
+.place:hover{background:var(--hover)}.place.on{background:var(--card);color:var(--teal)}
+.mid{padding:12px 14px 0;display:flex;flex-direction:column}
+.tools,.tabs,.foot{display:flex;align-items:center;gap:6px;flex:none}
+.b{background:var(--card);border:0;border-radius:6px;padding:7px 12px;white-space:nowrap}
+.b:hover{background:var(--hover)}.b:disabled{opacity:.4;cursor:default}
+.path{display:flex;align-items:center;gap:3px;overflow:hidden;margin-left:6px;color:var(--dim)}
+.path button{background:none;border:0;padding:5px 3px;white-space:nowrap;color:var(--dim)}
+.path button:last-child{color:var(--text)}
+.tabs{margin:10px 0 8px;flex-wrap:wrap}
+.tabs .b{background:none;color:var(--dim)}.tabs .b[aria-pressed=true]{background:var(--teal);color:var(--night)}
+.line{color:var(--dim);font-size:13px;margin-bottom:8px;max-width:none;flex:none}
+.rows{list-style:none;margin:0;padding:0 4px 6px 0;overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rows li{position:relative;display:flex;align-items:stretch;height:46px;background:var(--card);border-radius:7px;margin-bottom:3px}
+.rows li:hover{background:var(--hover)}
+.rows li.on{background:#13363b}
+.rows li.see{box-shadow:0 0 0 1px #2dd4bfb0 inset}
+.rows li.mark::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:4px;border-radius:2px;background:var(--c)}
+.tick{flex:none;width:40px;background:none;border:0;padding:0;display:grid;place-items:center}
+.tick svg{width:17px;height:17px;border:1.3px solid var(--dim);border-radius:4px}
+.tick path{display:none}
+.on>.tick svg{background:var(--teal);border-color:var(--teal)}.on>.tick path{display:block}
+.main{flex:1;display:grid;grid-template-columns:20px minmax(0,1fr) 110px 74px;gap:12px;align-items:center;background:none;border:0;padding:0 14px 0 2px;text-align:left}
+.main>svg{width:20px;height:20px}
+.main strong,.main small{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main small{color:var(--dim);font-size:12px}
+.main .track{height:7px;margin:0}
+.main em{font-style:normal;text-align:right;white-space:nowrap}
+.none{flex:1;display:grid;place-content:center;text-align:center;gap:6px;color:var(--dim)}
+.rows[hidden],.none[hidden]{display:none}
+.none b{font-size:18px;color:var(--text);font-weight:600}
+.foot{min-height:50px;border-top:1px solid var(--line);margin:0 -14px;padding:6px 14px;gap:8px;color:var(--dim)}
+.foot b{color:var(--text)}
+.foot .r{margin-left:auto;display:flex;gap:6px}
+.foot .plain{background:none;border:0;color:var(--dim);padding:7px 4px}
+.del{background:var(--red)!important;color:#fff}
+.info{background:var(--side);padding:14px 16px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.info h3{font:600 17px/1.3 "Segoe UI",Figtree,sans-serif;letter-spacing:0;overflow-wrap:anywhere;margin-bottom:8px}
+.info p{margin:0 0 2px}
+.risk{display:inline-block;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:6px;padding:5px 10px;margin-bottom:8px}
+.ask{position:absolute;inset:0;background:#000a;display:grid;place-items:center;padding:16px}
+.ask[hidden]{display:none}
+.ask>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px}
+.ask h3{font:600 20px/1.3 "Segoe UI",Figtree,sans-serif;letter-spacing:0}
+.ask .list{overflow-y:auto;display:grid;gap:8px}
+.ask .list div{background:var(--side);border-radius:8px;padding:10px 13px}
+.ask .list small,.ask .sum{color:var(--dim);font-size:13px}
+.ask .r{display:flex;gap:8px;justify-content:flex-end}
+
+.app p{color:inherit;max-width:none}.app p.line{color:var(--dim)}
+.rows li.about{display:block;height:auto;background:var(--side);padding:12px 14px 14px;margin:0 0 6px}
+
+/* The page below it */
+.plain{background:var(--panel)}
+.labels{margin-top:clamp(24px,3.5vw,44px);border-bottom:1px solid var(--rule)}
+.labels div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);gap:4px 32px;align-items:baseline;padding:18px 0;border-top:1px solid var(--rule)}
+.labels h3{display:flex;gap:12px;align-items:baseline}
+.labels h3::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--c)}
+.labels b{font-weight:500}
+.labels span{color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,88px);align-items:start}
+.lead{display:grid;gap:16px;justify-items:start}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.checks li{padding:14px 0;border-top:1px solid #cfdad7;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,6vw,88px);margin-top:clamp(24px,3.5vw,44px)}
+.facts div{display:grid;gap:6px;align-content:start}
+pre{margin:0;width:100%;background:var(--night);color:var(--text);font:14.5px/1.7 Consolas,Menlo,monospace;padding:20px 22px;border-radius:12px;overflow-x:auto}
+pre i{color:var(--dim);font-style:normal}
+small{font-size:14px;color:var(--soft)}
+code{font:13px Consolas,Menlo,monospace;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:22px;font-size:15px;color:var(--soft)}
+footer a{padding:8px 0}
+footer span{margin-right:auto;padding:8px 0}
+
+/* Small laptop and tablet: the window loses its sidebar */
+@media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr) 264px;height:600px}.side{display:none}}
+/* Tablet upright and phone: one column, the explanation opens under the row you picked */
+@media(max-width:860px){
+.cols{display:block;height:auto}
+.rows{overflow:visible;padding-right:0}.none{min-height:200px}
+.info{border-top:1px solid var(--line)}.info[hidden]{display:none}
+.split{grid-template-columns:minmax(0,1fr)}
+.labels div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.labels h3{grid-column:1/-1}.labels b,.labels span{padding-left:23px}.labels span{padding-left:0}
+}
+@media(max-width:600px){
+.facts{grid-template-columns:minmax(0,1fr);gap:24px}.checks{gap:0 18px}
+nav a:not(.logo):not(.keep){display:none}
+.say{justify-items:start;text-align:left}.say .btn,.lead .btn{width:100%;text-align:center}
+.app{margin-inline:-10px}.bar svg{display:none}
+.mid{padding-inline:10px}.foot{margin-inline:-10px;padding-inline:12px}
+.tools .up{display:none}.path{flex-wrap:nowrap;overflow-x:auto}
+.b,.foot .plain,.path button{min-height:42px}.foot .plain{background:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tabs .b{background:var(--card)}
+.main{grid-template-columns:20px minmax(0,1fr) auto;gap:10px;padding-right:12px}.main .track{display:none}
+.rows li:not(.about){height:54px}.tick{width:42px}
+.foot .x{display:none}.del{padding-inline:20px}
+.ask{position:fixed;z-index:9;align-items:end;padding:10px}.ask>div{padding:18px;max-height:85svh}.ask .r .b{flex:1;min-height:46px;white-space:normal}
+.labels div{grid-template-columns:minmax(0,1fr)}.labels b,.labels span{padding-left:23px}
+footer span{width:100%}
+}
+@media(max-width:340px){.checks{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="top">
+  <nav><a class="logo" href="#top"><img src="logo.png" alt="">Disk Checker</a><a href="#labels">What it tells you</a><a href="#safe">Is it safe?</a><a class="keep" href="#download">Download</a></nav>
+  <div class="top"><div class="in">
+    <div class="say">
+      <h1>See what is filling up your PC</h1>
+      <p>Disk Checker lists your biggest files and folders, says what each one is, and tells you what happens if you delete it.</p>
+      <a class="btn" href="#download">Download for Windows</a>
+    </div>
+    <div class="app" id="app" role="group" aria-label="Disk Checker demo">
+      <div class="bar"><img src="logo.png" alt="">Disk Checker<svg viewBox="0 0 120 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 18h10M55 13h10v10H55zM95 13l10 10m0-10L95 23"/></svg></div>
+      <div class="cols">
+        <div class="side" id="side"></div>
+        <div class="mid">
+          <div class="tools"><button class="b" id="back" type="button">← Back</button><button class="b up" id="up" type="button">↑ Up</button><div class="path" id="path"></div></div>
+          <div class="tabs" id="tabs"></div>
+          <p class="line" id="line"></p>
+          <ul class="rows" id="rows"></ul>
+          <div class="none" id="none" hidden></div>
+          <div class="foot" id="foot" aria-live="polite"></div>
+        </div>
+        <div class="info" id="info"></div>
+      </div>
+      <div class="ask" id="ask" hidden></div>
+    </div>
+    <div class="hint"><span>Try it here with made-up files. Nothing on your PC changes.</span><button type="button" id="reset">Start again</button></div>
+  </div></div>
+</header>
+
+<main>
+<section class="band plain" id="labels"><div class="in">
+  <h2>Every file gets a plain answer</h2>
+  <div class="labels">
+    <div style="--c:#14a897"><h3>Usually safe to delete</h3><b>Temporary files, caches, build files</b><span>They are leftovers, or programs make them again by themselves.</span></div>
+    <div style="--c:#4a86e0"><h3>Your own file, you decide</h3><b>Downloads, documents, pictures</b><span>Only you know if you still need it, so the app doesn’t guess.</span></div>
+    <div style="--c:#8b9a97"><h3>Not sure, check first</h3><b>Folders it doesn’t recognise</b><span>It says so openly instead of calling them safe.</span></div>
+    <div style="--c:#e09a2b"><h3>Deleting this affects something</h3><b>Programs, games, AI models</b><span>You see which program uses it, and what stops working.</span></div>
+    <div style="--c:#d64545"><h3>Don’t delete</h3><b>Windows and your account</b><span>The app refuses to delete these, and says why.</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in split">
+  <div class="lead">
+    <h2>It finds out who uses a file</h2>
+    <p>Before you delete, Disk Checker looks through your PC for anything that points at the file or folder you picked.</p>
+    <p>It can still miss something. “I found nothing that uses it” is a good sign, not a promise.</p>
+  </div>
+  <ul class="checks"><li>Installed programs</li><li>Steam and Epic games</li><li>Shortcuts</li><li>What starts with Windows</li><li>Background services</li><li>Ollama AI models</li><li>Scripts on your Desktop</li><li>Programs open right now</li></ul>
+</div></section>
+
+<section class="band plain" id="safe"><div class="in">
+  <h2>Hard to delete the wrong thing</h2>
+  <div class="facts">
+    <div><h3>Everything goes to the Recycle Bin</h3><p>You can restore it until you empty the bin. If something is too big to fit there, Windows asks you first.</p></div>
+    <div><h3>Windows and Program Files are locked</h3><p>The app won’t delete them, or your account folders. To remove a program, it opens the Windows page for uninstalling.</p></div>
+    <div><h3>Looking changes nothing</h3><p>A scan only reads. Nothing is deleted unless you select it and confirm.</p></div>
+    <div><h3>Your files stay your business</h3><p>There is no account, and nothing about your files leaves your PC.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="download"><div class="in split">
+  <div class="lead">
+    <h2>Download Disk Checker</h2>
+    <p>One free program for 64-bit Windows, with nothing to install. Save it where you like and open it.</p>
+    <a class="btn" href="disk-checker.exe" download>Download disk-checker.exe</a>
+    <small>Version 1.0.0, 15.8 MB, tested on Windows 11</small>
+    <p>Windows may say that it doesn’t know this program, because it isn’t signed yet. Choose <b>More info</b>, then <b>Run anyway</b>.</p>
+  </div>
+  <div class="lead">
+    <h3>It also works in a terminal</h3>
+<pre><i># the 20 biggest folders and files</i>
+.\disk-checker.exe C:\Users
+
+<i># what is this, and what uses it?</i>
+.\disk-checker.exe --about C:\Games
+
+<i># open the window in a folder</i>
+.\disk-checker.exe --open D:\</pre>
+    <small>SHA-256 of the download: <code>bf5591ad7fa0415a7c43bc4ecc369eb7e54b58e486667b6d6a477975ece1928e</code></small>
+  </div>
+</div></section>
+</main>
+<footer><span>Made by <a href="../">Qendrim Sadiku</a></span><a href="#top">Back to the top</a></footer>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const C={safe:'var(--teal)',yours:'var(--blue)',unknown:'var(--dim)',breaks:'var(--amber)',never:'var(--pink)'};
+const L={safe:'Usually safe to delete',yours:'Your own file, you decide',unknown:'Not sure, check first',breaks:'Deleting this affects something',never:"Don't delete"};
+// What the app says: [risk, short, what, if deleted, tip, used by, open in]
+const mine="It is your own content. If you have no other copy, it's gone once you empty the Recycle Bin.";
+const own=(what,short='Yours')=>['yours',short,what,mine];
+const acct='This holds your Windows account and settings.',prog='This belongs to an installed program. Uninstall it from the Programs tab.';
+// d(name, about, children or GB), f(name, about, GB, last used, unused?)
+const d=(n,a,k)=>Array.isArray(k)?{n,a,k,dir:1}:{n,a,s:k,dir:1},f=(n,a,s,u,old)=>({n,a,s,u,old});
+const make=()=>d('C:',['never','Drive','The whole drive.','Everything on it would be gone.'],[
+ d('Windows',['never','Windows','Windows itself.',"Your PC won't start any more."],31.42),
+ d('Program Files',['never','','Part of an installed program.',prog],96.3),
+ d('Program Files (x86)',['never','','Part of an installed program.',prog],27.85),
+ f('hiberfil.sys',['never','Hibernation','Keeps your open programs while the PC hibernates.',"Windows won't let you delete it.",'To remove it, turn off hibernation: powercfg /h off (as administrator).'],12.71,'30 Dec 2026'),
+ f('pagefile.sys',['never','Windows memory','Windows uses this file as extra memory.',"Windows is using it and won't let you delete it.",'Windows makes it bigger or smaller by itself.'],9.5,'30 Dec 2026'),
+ d('Users',['never','','A folder I don\'t recognise.',acct],[
+ d('Sam',['never','Your user folder','Your Windows user folder. All your own files and the settings of your programs are in here.','You would lose all of that.'],[
+  d('AppData',['never','Program settings','Here programs keep their settings and data. Look inside to see which program uses what.',acct],[
+   d('Local',['never','Program settings','Here programs keep their settings and data. Look inside to see which program uses what.',acct],[
+    d('Temp',['safe','Temporary files','Files that programs and installers left behind while working.','Usually nothing. A program that is open now may lose unfinished work.','Close your programs first. Look inside for folders you recognise.'],18.42),
+    d('Packages',['breaks','Store app data','Data and settings of apps from the Microsoft Store.','Those apps lose their settings and data.'],9.24),
+    d('npm-cache',['safe','Download cache',"Code packages kept so they don't have to be downloaded twice.",'They are downloaded again when a project needs them.'],4.81),
+    d('Programs',['breaks','Programs','Programs installed only for you.','The programs in it stop working.','Uninstall them in Windows instead.'],3.17),
+    d('D3DSCache',['safe','Graphics cache','Prepared graphics that games and apps keep so they start faster.','It is made again. Games can stutter or load slower the first time.'],.94)]),
+   d('Roaming',['never','Program settings','Here programs keep their settings and data. Look inside to see which program uses what.',acct],7.36)]),
+  d('Downloads',own('Things you downloaded. Installers and zips you already used can usually go.'),[
+   f('old laptop backup.zip',own("A packed file (archive). It's in your Downloads. A folder with the same name is next to it, so it is probably unpacked already.",'Archive').concat('Check that the folder has everything. Then you can delete the archive.'),21.6,'14 Feb 2026',1),
+   d('old laptop backup',own('A folder in your Downloads.',''),23.1),
+   f('ubuntu-24.04-desktop.iso',own("A disc image, used to install a system or a program. It's in your Downloads.",'Disc image'),5.77,'03 May 2026',1),
+   f('concert.mp4.part',own("A download that isn't finished. It's in your Downloads.",'Unfinished download').concat('',[[]],[['qbittorrent.exe']]),3.2,'30 Dec 2026'),
+   f('printer-setup.exe',own("A program or an installer. It's in your Downloads.",'Program file'),.31,'09 Jan 2026',1)]),
+  d('Videos',own('Your videos and screen recordings.'),[
+   f('birthday 2025.mov',own("A video. It's in your Videos.",'Video'),14.9,'21 Jun 2026',1),
+   f('screen recording 12.mp4',own("A video. It's in your Videos.",'Video'),8.35,'11 Dec 2026'),
+   f('screen recording 11.mp4',own("A video. It's in your Videos.",'Video'),6.02,'02 Mar 2026',1)]),
+  d('.ollama',['breaks','AI models','AI models that you downloaded with Ollama.','The models stop working until you download them again.','Remove a single model with: ollama rm NAME',['llama3.1:8b, an AI model in Ollama','gemma2:27b, an AI model in Ollama']],[
+   f('sha256-d7e4b00a7d',['breaks','AI model gemma2:27b','Part of the AI model gemma2:27b in Ollama.','gemma2:27b stops working until you download it again.','Better: open a terminal and run: ollama rm gemma2:27b',['gemma2:27b, an AI model in Ollama']],14.55,'18 Nov 2026'),
+   f('sha256-667b0c1932',['breaks','AI model llama3.1:8b','Part of the AI model llama3.1:8b in Ollama.','llama3.1:8b stops working until you download it again.','Better: open a terminal and run: ollama rm llama3.1:8b',['llama3.1:8b, an AI model in Ollama']],4.58,'28 Dec 2026'),
+   f('sha256-3f8eb4da87',['unknown','Not used by any model','A file from Ollama, but none of your models uses it. It is probably left over from a removed or unfinished download.','Probably nothing. If a model is still downloading, that download starts again.','Ollama normally cleans these up by itself when you restart it.'],1.71,'20 Jan 2026',1)]),
+  d('projects',['unknown','',"A folder I don't recognise.","I can't tell what it's for. Open it and look before you delete it."],[
+   d('photo-app',['yours','Code project','The code project "photo-app".','The code and its history are gone, unless they are also online (for example on GitHub).'],[
+    d('node_modules',['safe','Project packages','Code packages that the project "photo-app" downloaded.','The project "photo-app" won\'t run until the packages are downloaded again.','To get it back, open the project folder in a terminal and run: npm install'],1.43),
+    d('.git',['breaks','Project history','The full history of the code project "photo-app".','All saved versions of this project are lost for good, unless they are also online (for example on GitHub).'],.36)]),
+   d('chess-engine',['yours','Code project','The code project "chess-engine".','The code and its history are gone, unless they are also online (for example on GitHub).'],[
+    d('target',['safe','Build files','Files made while building the Rust project "chess-engine".','Your code stays. The next build takes longer.','To get it back, run: cargo build'],8.72)])]),
+  d('Games',['breaks','Has a program in it','A folder with Moon Racer in it. It may be a game or program that works without being installed.','The program or game in it is gone. Saved games are often kept somewhere else.','',['The shortcut "Moon Racer"']],38.2),
+  d('Pictures',own('Your pictures.'),16.48),
+  d('.gradle',['safe','Download cache','Things downloaded for building Android and Java projects.','They are downloaded again at the next build, which takes longer.'],9.13),
+  d('Documents',own('Your documents. Games often keep saved games here too.').concat('Look for game names before deleting: those can be your saved games.'),4.06),
+  d('Saved Games',['breaks','Saved games','Saved games.','You lose your progress in those games, unless it is also saved online.'],1.12)])])]);
+const PROGS=[['Star Harbor','Example Games',58.4],['Video Studio','Example Software',14.7],['Moon Racer Online','Example Games',11.2],['Office Pack','Example Software',6.35],['Photo Desk','Example Software',4.9],['Web Browser','Example Software',1.21],['Music Player','Example Software',.42]];
+const TABS=['This folder','Biggest files','Probably unused','Programs'];
+const size=x=>x.k?x.k.reduce((a,b)=>a+size(b),0):x.s||0;
+const fmt=g=>g>=1||!g?g.toFixed(2)+' GB':(g*1024).toFixed(1)+' MB';
+const plural=(n,w)=>n+' '+w+(n==1?'':'s');
+const small=matchMedia('(max-width:860px)');
+let root,at,back,tab,sel,focus,note;
+const kid=(x,n)=>x.k.find(y=>y.n==n);
+const start=()=>{root=make();at=[root,kid(root,'Users')];at.push(kid(at[1],'Sam'));back=[];tab=0;sel=new Map;focus=at[2].k.find(x=>x.n=='.gradle');sel.set(focus,'C:\\Users\\Sam');note='';draw()};
+const here=()=>at[at.length-1],pathOf=a=>a.map(x=>x.n).join('\\')+(a.length==1?'\\':'');
+const go=a=>{back.push(at);at=a;tab=0;sel.clear();focus=null;note='';draw()};
+const home=()=>{const u=kid(root,'Users');return [root,u,kid(u,'Sam')]};
+const FOLDER='<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#21a090" d="M1 3h8v5H1z"/><rect x="1" y="5" width="18" height="13" rx="2" fill="#2dd4bf"/></svg>',PAGE='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="1.5" width="13" height="17" rx="2" fill="#f5b250"/><path stroke="#7a5828" d="M6.5 7h7M6.5 10.5h7M6.5 14h7"/></svg>';
+const files=(x,p,out=[])=>{for(const y of x.k||[]){if(y.dir)files(y,p+'\\'+y.n,out);else out.push([y,p])}return out};
+function draw(){
+  const total=476.3,used=size(root),h=home(),pct=used/total;
+  $('side').innerHTML=`<b class="t"><img src="logo.png" alt="">Disk Checker</b><span class="cap">Drives</span><button type="button" class="drive on" data-go="C"><span>Drive C:<small>${(pct*100).toFixed(0)}% full</small></span><i class="track" style="--c:${pct>.9?'var(--red)':'var(--teal)'}"><i style="width:${pct*100}%"></i></i><small>${fmt(total-used)} free of ${fmt(total)}</small></button><span class="cap">Folders</span>`+['Downloads','Documents','Pictures','Videos','My user folder'].map(n=>{const t=n[0]=='M'?h[2]:kid(h[2],n);return t?`<button type="button" class="place${here()==t?' on':''}" data-go="${n}">${n}</button>`:''}).join('');
+  $('back').disabled=!back.length;$('up').disabled=at.length<2;
+  $('path').innerHTML=at.map((x,i)=>(i?'<span>›</span>':'')+`<button type="button" data-i="${i}">${esc(x.n)}</button>`).join('');
+  $('tabs').innerHTML=TABS.map((t,i)=>`<button type="button" class="b" data-t="${i}" aria-pressed="${i==tab}">${t}</button>`).join('');
+  const base=pathOf(at).replace(/\\$/,'');
+  let list=tab==0?(here().k||[]).map(x=>[x,base]):tab<3?files(here(),base).filter(([x])=>tab==1||x.old):[];
+  list.sort((a,b)=>size(b[0])-size(a[0]));shown=list;
+  const sum=tab?size(list[0]?.[0]||{}):size(here());
+  $('line').textContent=tab==0?`${fmt(sum)} in this folder. Click a folder to open it, or tick it to see what uses it.`:tab==1?'The biggest files in this folder and everything below it.':tab==2?(list.length?`${plural(list.length,'file')} over 100 MB, ${fmt(list.reduce((a,x)=>a+size(x[0]),0))} together, not used for 6 months. Windows' dates aren't exact, so check before you delete.`:''):plural(PROGS.length,'program')+'.';
+  const row=(ic,name,info,part,sz,c)=>`${ic}<span><strong>${esc(name)}</strong><small>${esc(info)}</small></span><i class="track" style="--c:${c}"><i style="width:${Math.max(3,part*100)}%"></i></i><em>${sz}</em>`;
+  const keep=$('rows').scrollTop;
+  $('rows').innerHTML=tab==3?PROGS.map(p=>`<li><div class="main" style="padding-left:14px">${row(FOLDER,p[0],p[1],p[2]/PROGS[0][2],fmt(p[2]),'var(--teal)')}</div></li>`).join(''):list.map(([x,p],i)=>{const [r,s]=x.a,info=tab?p:[s,x.u?'used '+x.u:''].filter(Boolean).join('  ·  ');
+    return `<li class="${sel.has(x)?'on ':''}${focus==x?'see ':''}${/safe|breaks|never/.test(r)?'mark':''}" style="--c:${C[r]}"><button type="button" class="tick" role="checkbox" aria-checked="${sel.has(x)}" aria-label="Select ${esc(x.n)}" data-k="${i}"><svg viewBox="0 0 17 17" fill="none" stroke="#0f141a" stroke-width="2" aria-hidden="true"><path d="m3.5 8.5 3.3 3.3 6-7"/></svg></button><button type="button" class="main" data-o="${i}" title="${L[r]}">${row(x.dir?FOLDER:PAGE,x.n,info,size(x)/(sum||1),fmt(size(x)),x.dir?'var(--teal)':'var(--amber)')}</button></li>`}).join('');
+  $('rows').scrollTop=keep;
+  const empty=tab<3&&!list.length;$('rows').hidden=empty;$('none').hidden=!empty;
+  if(empty)$('none').innerHTML=tab==2?'<b>Nothing here looks unused</b>':here().k?'<b>This folder is empty</b>':'<b>The demo stops here</b><span>In the real app you can keep opening folders.</span>';
+  $('foot').innerHTML=sel.size?`<b>${plural(sel.size,'item')} selected · ${fmt([...sel.keys()].reduce((a,x)=>a+size(x),0))}</b><button type="button" class="plain" data-f="clear">Clear</button><span class="r"><button type="button" class="b x" data-f="show">Show in Explorer</button><button type="button" class="b x" data-f="copy">Copy to...</button><button type="button" class="b del" data-f="del">Delete</button></span>`:note?`<span style="color:var(--${note[1]})">${esc(note[0])}</span>`:'Nothing is deleted unless you select it and confirm.';
+  const x=focus||here(),[r,,what,eff,tip,by=[],open=[]]=x.a,t=(h,b)=>b?`<span class="cap">${h}</span>${b}`:'',li=a=>a.map(u=>`<p>•  ${esc(u)}</p>`).join('');
+  const about=`<span class="cap" style="margin-top:0">${focus?'About this':'About this folder'}</span><h3>${esc(x.n)}</h3><span class="risk" style="--c:${C[r]}">${L[r]}</span><p>${esc(what)}</p>${t('If you delete it',`<p>${esc(eff)}</p>`)}${t('Used by',by.length?li(by):open.length||r=='never'?'':'<p>I found nothing that uses it.</p>')}${t('Open right now in',li(open))}${t('Tip',tip?`<p>${esc(tip)}</p>`:'')}`,at2=small.matches&&focus&&$('rows').querySelector('.see');
+  $('info').hidden=!!at2;$('info').innerHTML=at2?'':about;if(at2)at2.insertAdjacentHTML('afterend',`<li class="about info">${about}</li>`);
+}
+let shown=[];
+small.onchange=()=>draw();
+const lock=x=>x.a[0]=='never';
+function ask(){
+  const all=[...sel.keys()],bad=all.find(lock);
+  if(bad){note=[`Can't delete ${bad.n}. ${bad.a[3]}`,'amber'];sel.clear();return draw()}
+  const o=Object.keys(L);all.sort((a,b)=>o.indexOf(b.a[0])-o.indexOf(a.a[0]));
+  $('ask').innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="askh"><h3 id="askh">Move ${plural(all.length,'item')} to the Recycle Bin?</h3><div class="list">${all.map(x=>`<div><b>${esc(x.n)}</b><br><small>in ${esc(sel.get(x))}</small><br><span style="color:${C[x.a[0]]}">${L[x.a[0]]}</span><br>${esc(x.a[3])}${x.a[5]?.length?`<br>Used by: ${esc(x.a[5].join('; '))}`:''}${x.a[6]?.length?`<br><span style="color:var(--amber)">Open right now in ${esc(x.a[6].join(', '))}. Close it first.</span>`:''}</div>`).join('')}</div><span class="sum">${fmt(all.reduce((a,x)=>a+size(x),0))} in total. You can restore it until you empty the Recycle Bin. If it doesn't fit there, Windows asks you first.</span><div class="r"><button type="button" class="b" data-a="no" style="background:var(--hover)">Cancel</button><button type="button" class="b del" data-a="yes">Move to Recycle Bin</button></div></div>`;
+  $('ask').hidden=false;document.querySelector('.cols').inert=true;$('ask').querySelector('[data-a=no]').focus();
+}
+const shut=()=>{$('ask').hidden=true;document.querySelector('.cols').inert=false};
+function remove(){
+  const all=[...sel.keys()],n=all.length,s=all.reduce((a,x)=>a+size(x),0);
+  const cut=x=>{if(x.k){x.k=x.k.filter(y=>!sel.has(y));x.k.forEach(cut)}};
+  cut(root);back=back.filter(a=>a.every((x,i)=>!i||a[i-1].k?.includes(x)));sel.clear();focus=null;
+  note=[`Removed ${plural(n,'item')} (${fmt(s)}). Empty the Recycle Bin to get the space back.`,'teal'];shut();draw();
+}
+// Redrawing replaces the buttons, so put the keyboard focus back where it was.
+const again=(q)=>{const e=$('app').querySelector(q);if(e)e.focus({preventScroll:true})};
+$('app').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b){if(e.target==$('ask'))shut();return}
+  const D=b.dataset;
+  if(b.id=='back'){at=back.pop();tab=0;sel.clear();focus=null;note='';draw()}
+  else if(b.id=='up')go(at.slice(0,-1));
+  else if(D.go){const h=home();D.go=='C'?go([root]):go(D.go[0]=='M'?h:[...h,kid(h[2],D.go)])}
+  else if(D.i){if(+D.i<at.length-1)go(at.slice(0,+D.i+1))}
+  else if(D.t){tab=+D.t;sel.clear();focus=null;note='';draw();again(`[data-t="${D.t}"]`)}
+  else if(D.o&&shown[D.o][0].dir)go([...at,shown[D.o][0]]);
+  else if(D.k||D.o){const i=D.k||D.o,[x,p]=shown[i];focus=x;sel.delete(x)||sel.set(x,p);note='';draw();again(D.k?`[data-k="${i}"]`:`[data-o="${i}"]`)}
+  else if(D.f=='clear'){sel.clear();draw()}
+  else if(D.f=='del')ask();
+  else if(D.f){note=[D.f=='show'?'In the real app, this opens the folder in Windows Explorer.':'In the real app, this copies your selection to a folder you pick.','teal'];sel.clear();draw()}
+  else if(D.a)D.a=='yes'?remove():shut();
+});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('ask').hidden){shut();again('[data-f=del]')}});
+$('reset').onclick=()=>{shut();start()};
+start();
+}</script>
+</body>
+</html>
