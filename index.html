@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Qendrim Sadiku</title>
 <meta name="viewport" content="width=device-width">
-<meta name="description" content="Qendrim Sadiku is a full-stack developer who builds websites, web apps and small free programs with PHP, Laravel, WordPress, Node.js, Express and Next.js.">
+<meta name="description" content="Qendrim Sadiku is a full-stack developer who builds websites, web apps and small free programs with React, Next.js, Node.js, Laravel and WordPress. 9+ years of experience.">
 <meta property="og:title" content="Qendrim Sadiku">
 <meta property="og:description" content="Full-stack developer. I build websites, web apps and small, free programs.">
 <meta property="og:image" content="https://qendrim-sadiku.github.io/disk-checker/disk-checker.png">
@@ -55,27 +55,35 @@ h3{font-size:clamp(24px,2.4vw,30px)}h3 a{text-decoration:none}h3 a:hover{color:v
 .tech{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tech li{font-size:15px;font-weight:500;line-height:1.2;padding:7px 12px;border-radius:7px;background:var(--panel)}
 .plain .tech li{background:#fff}
+.quiet{background:none;color:var(--main);box-shadow:inset 0 0 0 2px var(--main)}.quiet:hover{background:var(--main);color:#fff}
+.jobs{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0}
+.jobs>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;padding-block:28px;border-top:1px solid #cfdad7}
+.jobs h3{line-height:1.2}.jobs .org{color:var(--ink);font-weight:600;font-size:17px;margin-top:4px}.jobs .when{font-size:17px;padding-top:4px}
+.jobs ul{margin:12px 0 0;padding-left:20px;color:var(--soft);max-width:64ch}.jobs ul li+li{margin-top:6px}
+.early{border-top:1px solid #cfdad7;padding-top:28px;max-width:none;font-size:17px}.early b{color:var(--ink)}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
+.skills h3{font-size:22px;margin-bottom:16px}
 #about .in{display:grid;gap:22px;justify-items:start}
 footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:22px;font-size:15px;color:var(--soft);border-top:1px solid var(--rule)}
 footer a,footer span{padding:8px 0}
 footer span{margin-right:auto}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.flip .text{order:-1}.both{padding:0 0 8% 6%}.both .clip{left:0;width:34%}.pair{max-width:620px}.work .wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.flip .text{order:-1}.both{padding:0 0 8% 6%}.both .clip{left:0;width:34%}.pair{max-width:620px}.work .wide{grid-template-columns:minmax(0,1fr)}.jobs>li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 nav{gap:20px}nav a.far{display:none}
 .text h1+p{max-width:none}.go,.btn{width:100%}.btn{text-align:center}
 .both{padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .both .disk,.both .clip{position:static;width:100%}.both .clip{margin-top:14%}
-.pair{gap:12px}.work{grid-template-columns:minmax(0,1fr)}footer span{width:100%}}
+.pair{gap:12px}.work,.skills{grid-template-columns:minmax(0,1fr)}footer span{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header id="top">
-  <nav><a href="#top">Qendrim Sadiku</a><a href="#clip50">Programs</a><a href="#work">Websites</a><a class="far" href="#about">About</a></nav>
+  <nav><a href="#top">Qendrim Sadiku</a><a href="#clip50">Programs</a><a href="#work">Websites</a><a class="far" href="#experience">Experience</a><a class="far" href="#about">About</a></nav>
   <div class="top"><div class="in two">
     <div class="text">
       <h1>Qendrim Sadiku</h1>
-      <p>I’m a full-stack developer. I build websites, web apps and small, free programs.</p>
+      <p>I’m a full-stack developer with 9+ years of experience. I build websites, web apps, AI tools and small, free programs.</p>
       <div class="go"><a class="btn" href="#clip50">See what I made</a></div>
     </div>
     <div class="both">
@@ -110,20 +118,44 @@ nav{gap:20px}nav a.far{display:none}
     <article class="wide"><a href="https://rentwheels-alpha.vercel.app/"><img class="win" src="work-rent.jpg" width="1200" height="750" alt="The Rentwheels home page, with a search for cars by city and date" loading="lazy"></a>
       <div><h3><a href="https://rentwheels-alpha.vercel.app/">Rentwheels</a></h3><p>A demo marketplace where people rent cars from owners nearby. It has bookings, messages, driver rides and an admin area, in English and Albanian.</p><ul class="tech"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind CSS</li></ul></div></article>
     <article><a href="https://www.game-u.com/"><img class="win" src="work-gameu.jpg" width="1200" height="750" alt="The GameU home page, for online game design and coding classes" loading="lazy"></a>
-      <div><h3><a href="https://www.game-u.com/">GameU</a></h3><p>Online classes in game design, coding and digital art. I wrote custom WordPress plugins for it, such as the event calendars and the instructor pages.</p><ul class="tech"><li>WordPress</li><li>PHP</li><li>Divi</li><li>JavaScript</li></ul></div></article>
+      <div><h3><a href="https://www.game-u.com/">GameU</a></h3><p>Online classes in game design, coding and digital art. I write custom WordPress plugins for it, such as the event calendars and the instructor pages, and helped move it from Divi 4 to Divi 5.</p><ul class="tech"><li>WordPress</li><li>PHP</li><li>Divi</li><li>JavaScript</li></ul></div></article>
+    <article><a href="https://orbit.game-u.com/"><img class="win" src="work-orbit.jpg" width="1200" height="750" alt="The Orbit sign-in page, with pictures of game courses behind it" loading="lazy"></a>
+      <div><h3><a href="https://orbit.game-u.com/">Orbit by GameU</a></h3><p>The learning platform for GameU’s students. I work on the pages people use, connect them to the server and fix problems on the live site.</p><ul class="tech"><li>TypeScript</li><li>Python</li><li>FastAPI</li></ul></div></article>
     <article><a href="https://everleaf.de/"><img class="win" src="work-everleaf.jpg" width="1200" height="750" alt="The EverLeaf home page, in German, for sales and customer care services" loading="lazy"></a>
-      <div><h3><a href="https://everleaf.de/">EverLeaf</a></h3><p>The German website of a company that does sales and customer care for other businesses, with its own theme, a blog and contact forms.</p><ul class="tech"><li>WordPress</li><li>PHP</li><li>Bootstrap</li><li>JavaScript</li></ul></div></article>
+      <div><h3><a href="https://everleaf.de/">EverLeaf</a></h3><p>A German company that does sales and customer care for other businesses. I built website features, job listings, application forms and content in several languages.</p><ul class="tech"><li>WordPress</li><li>PHP</li><li>Bootstrap</li><li>JavaScript</li></ul></div></article>
+    <article><a href="https://patzina-lotz.com/"><img class="win" src="work-patzina.jpg" width="1200" height="750" alt="The Patzina Lotz home page, in German, for a law firm" loading="lazy"></a>
+      <div><h3><a href="https://patzina-lotz.com/">Patzina Lotz</a></h3><p>The website of a German law firm for court cases and company law, in more than one language.</p><ul class="tech"><li>WordPress</li><li>Elementor</li><li>WPML</li><li>PHP</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="band plain" id="experience"><div class="in">
+  <h2>Experience</h2>
+  <ol class="jobs">
+    <li><p class="when">Jan 2025 – now</p><div><h3>Full-stack developer, part-time</h3><p class="org">EverLeaf BPO</p><ul><li>Helped build an AI assistant that answers staff questions, such as how many days of leave they have left.</li><li>Built a system for managing staff, bonuses and payroll tasks.</li><li>Built website features, job listings and application forms.</li></ul></div></li>
+    <li><p class="when">Jan 2025 – now</p><div><h3>Full-stack developer</h3><p class="org">AMK Solutions / GameU</p><ul><li>Build and look after features for GameU, Orbit and PrepScholar.</li><li>Make interactive web tools and custom WordPress plugins.</li></ul></div></li>
+    <li><p class="when">Dec 2023 – Nov 2025</p><div><h3>Full-stack web developer</h3><p class="org">Elkos Group</p><ul><li>Worked on E-baa, an online shop built with Laravel: a new look, new features and links to other systems.</li><li>Built an internal booking system.</li></ul></div></li>
+    <li><p class="when">Apr 2021 – Oct 2023</p><div><h3>Front-end developer</h3><p class="org">CYDEO</p><ul><li>Built Angular components and course tools for a learning platform.</li></ul></div></li>
+  </ol>
+  <p class="early"><b>Before that:</b> independent web developer (2020–2021), WordPress at NextSEO (2020), React at Ornio AS (2019), Angular at UCX Market (2018–2019) and Fingermarket (2018), and web development at Nunforest (2017–2018).</p>
+</div></section>
+
+<section class="band" id="skills"><div class="in">
+  <h2>What I work with</h2>
+  <div class="skills">
+    <div><h3>Front end</h3><ul class="tech"><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Angular</li><li>Redux</li><li>HTML</li><li>CSS and SCSS</li></ul></div>
+    <div><h3>Back end and data</h3><ul class="tech"><li>Node.js</li><li>Express</li><li>PHP</li><li>Laravel</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Prisma</li><li>Sequelize</li></ul></div>
+    <div><h3>Websites and delivery</h3><ul class="tech"><li>WordPress</li><li>ACF</li><li>Divi</li><li>Git</li><li>Playwright</li><li>AWS</li></ul></div>
+    <div><h3>AI</h3><ul class="tech"><li>AI assistants</li><li>Local models</li><li>Agents</li><li>Claude</li><li>ChatGPT</li></ul></div>
   </div>
 </div></section>
 
 <section class="band plain" id="about"><div class="in">
   <h2>About me</h2>
-  <p>I’m Qendrim, a full-stack developer. I work on both sides of a website: what people see, and the server and database behind it. My code has been on GitHub since 2015.</p>
-  <ul class="tech" aria-label="What I work with"><li>PHP</li><li>Laravel</li><li>WordPress</li><li>Node.js</li><li>Express</li><li>Next.js</li></ul>
-  <p>Found a bug, or want to talk about a project? You can reach me through GitHub.</p>
-  <a class="btn" href="https://github.com/qendrim-sadiku">Find me on GitHub</a>
+  <p>I’m Qendrim, a full-stack developer from Mitrovica, Kosovo. I work on both sides of a website: what people see, and the server and database behind it. I speak Albanian and English.</p>
+  <p>Want to talk about a project? Write to me on LinkedIn. My code is on GitHub.</p>
+  <div class="go"><a class="btn" href="https://www.linkedin.com/in/qendrim-sadiku-59837b121/">Message me on LinkedIn</a><a class="btn quiet" href="https://github.com/qendrim-sadiku">See my GitHub</a></div>
 </div></section>
 </main>
-<footer><span>Qendrim Sadiku</span><a href="https://qendrim-sadiku.github.io/clip50/">Clip50</a><a href="disk-checker/">Disk Checker</a><a href="https://github.com/qendrim-sadiku">GitHub</a></footer>
+<footer><span>Qendrim Sadiku</span><a href="https://qendrim-sadiku.github.io/clip50/">Clip50</a><a href="disk-checker/">Disk Checker</a><a href="https://github.com/qendrim-sadiku">GitHub</a><a href="https://www.linkedin.com/in/qendrim-sadiku-59837b121/">LinkedIn</a></footer>
 </body>
 </html>
