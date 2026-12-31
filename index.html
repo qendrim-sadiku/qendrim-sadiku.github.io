@@ -7,7 +7,7 @@
 <meta name="description" content="Qendrim Sadiku is a full-stack developer who builds websites, web apps and small free programs with React, Next.js, Node.js, Laravel and WordPress. 9+ years of experience.">
 <meta property="og:title" content="Qendrim Sadiku">
 <meta property="og:description" content="Full-stack developer. I build websites, web apps and small, free programs.">
-<meta property="og:image" content="https://qendrim-sadiku.github.io/disk-checker/disk-checker.png">
+<meta property="og:image" content="https://qendrim-sadiku.github.io/work-rent.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6e66'/%3E%3Ccircle cx='15' cy='15' r='7' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='m19 19 6 6' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
@@ -42,7 +42,7 @@ header,.plain{background:var(--panel)}
 .win{border-radius:10px;box-shadow:0 24px 56px -12px #14211f59}
 /* The two programs, one in front of the other */
 .both{position:relative;padding-bottom:9%}
-.both .clip{position:absolute;left:-7%;bottom:0;width:37%}
+.both .clip{position:absolute;left:-7%;bottom:0;width:29%}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
 .pair :last-child{margin-top:12%}
 #disk .win{width:min(100%,600px)}
@@ -61,71 +61,67 @@ h3{font-size:clamp(24px,2.4vw,30px)}h3 a{text-decoration:none}h3 a:hover{color:v
 .jobs h3{line-height:1.2}.jobs .org{color:var(--ink);font-weight:600;font-size:17px;margin-top:4px}.jobs .when{font-size:17px;padding-top:4px}
 .jobs ul{margin:12px 0 0;padding-left:20px;color:var(--soft);max-width:64ch}.jobs ul li+li{margin-top:6px}
 .early{border-top:1px solid #cfdad7;padding-top:28px;max-width:none;font-size:17px}.early b{color:var(--ink)}
+.also{margin-top:clamp(56px,7vw,88px)}
+.more{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,56px);color:var(--soft)}
+.more li{padding-block:18px;border-top:1px solid var(--rule)}.more b{display:block;color:var(--ink);font-weight:600}
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
 .skills h3{font-size:22px;margin-bottom:16px}
 #about .in{display:grid;gap:22px;justify-items:start}
 footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:22px;font-size:15px;color:var(--soft);border-top:1px solid var(--rule)}
 footer a,footer span{padding:8px 0}
 footer span{margin-right:auto}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.flip .text{order:-1}.both{padding:0 0 8% 6%}.both .clip{left:0;width:34%}.pair{max-width:620px}.work .wide{grid-template-columns:minmax(0,1fr)}.jobs>li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.flip .text{order:-1}.both{padding:0 0 8% 6%}.both .clip{left:0;width:27%}.pair{max-width:620px}.work .wide{grid-template-columns:minmax(0,1fr)}.jobs>li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 nav{gap:20px}nav a.far{display:none}
 .text h1+p{max-width:none}.go,.btn{width:100%}.btn{text-align:center}
 .both{padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .both .disk,.both .clip{position:static;width:100%}.both .clip{margin-top:14%}
-.pair{gap:12px}.work,.skills{grid-template-columns:minmax(0,1fr)}footer span{width:100%}}
+.pair{gap:12px}.work,.skills,.more{grid-template-columns:minmax(0,1fr)}footer span{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header id="top">
-  <nav><a href="#top">Qendrim Sadiku</a><a href="#clip50">Programs</a><a href="#work">Websites</a><a class="far" href="#experience">Experience</a><a class="far" href="#about">About</a></nav>
+  <nav><a href="#top">Qendrim Sadiku</a><a href="#work">Websites</a><a class="far" href="#experience">Experience</a><a class="far" href="#about">About</a><a href="#clip50">Programs</a></nav>
   <div class="top"><div class="in two">
     <div class="text">
       <h1>Qendrim Sadiku</h1>
       <p>I’m a full-stack developer with 9+ years of experience. I build websites, web apps, AI tools and small, free programs.</p>
-      <div class="go"><a class="btn" href="#clip50">See what I made</a></div>
+      <div class="go"><a class="btn" href="#work">See what I made</a></div>
     </div>
     <div class="both">
-      <picture><source media="(max-width:600px)" srcset="disk-small.png"><img class="win disk" src="disk-checker/disk-checker.png" alt="Disk Checker, showing the biggest folders on a PC"></picture>
-      <img class="win clip" src="clip-dark.png" alt="Clip50, showing a list of copied texts, pictures and files">
+      <picture><source media="(max-width:600px)" srcset="phone-everleaf.jpg"><img class="win disk" src="work-everleaf.jpg" alt="The EverLeaf website"></picture>
+      <img class="win clip" src="phone-rent.jpg" alt="The Rentwheels web app on a phone">
     </div>
   </div></div>
 </header>
 
 <main>
-<section class="band" id="clip50"><div class="in two">
-  <div class="text">
-    <h2>Clip50</h2>
-    <p>It remembers the last 50 things you copied: texts, pictures and small files. Press Ctrl + Alt + V, pick one, and it’s pasted where you were typing.</p>
-    <div class="go"><a class="btn" href="https://qendrim-sadiku.github.io/clip50/">Try it and download</a><span>For Windows, Mac and Linux</span></div>
-  </div>
-  <div class="pair"><img class="win" src="clip-light.png" alt="The Clip50 list in a light theme" loading="lazy"><img class="win" src="clip-look.png" alt="Clip50’s settings for theme, color and size" loading="lazy"></div>
-</div></section>
-
-<section class="band plain" id="disk"><div class="in two flip">
-  <div><img class="win" src="disk-ask.png" alt="Disk Checker asking before it deletes: a game folder that a shortcut uses, and a download cache that is usually safe to delete" loading="lazy"></div>
-  <div class="text">
-    <h2>Disk Checker</h2>
-    <p>It shows what is filling up your PC. For every file and folder it says what it is, what uses it, and what happens if you delete it.</p>
-    <div class="go"><a class="btn" href="disk-checker/">Try it and download</a><span>For Windows</span></div>
-  </div>
-</div></section>
-
 <section class="band" id="work"><div class="in">
   <h2>Websites and web apps</h2>
   <div class="work">
     <article class="wide"><a href="https://rentwheels-alpha.vercel.app/"><img class="win" src="work-rent.jpg" width="1200" height="750" alt="The Rentwheels home page, with a search for cars by city and date" loading="lazy"></a>
       <div><h3><a href="https://rentwheels-alpha.vercel.app/">Rentwheels</a></h3><p>A demo marketplace where people rent cars from owners nearby. It has bookings, messages, driver rides and an admin area, in English and Albanian.</p><ul class="tech"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind CSS</li></ul></div></article>
+    <article><a href="https://e-baa.com/"><img class="win" src="work-ebaa.jpg" width="1200" height="750" alt="The E-baa home page, in Albanian, with product groups and a holiday offer" loading="lazy"></a>
+      <div><h3><a href="https://e-baa.com/">E-baa</a></h3><p>An online shop from Kosovo for home goods and electronics. I helped give it a new look, added features and connected it to other systems.</p><ul class="tech"><li>Laravel</li><li>PHP</li><li>REST APIs</li></ul></div></article>
     <article><a href="https://www.game-u.com/"><img class="win" src="work-gameu.jpg" width="1200" height="750" alt="The GameU home page, for online game design and coding classes" loading="lazy"></a>
       <div><h3><a href="https://www.game-u.com/">GameU</a></h3><p>Online classes in game design, coding and digital art. I write custom WordPress plugins for it, such as the event calendars and the instructor pages, and helped move it from Divi 4 to Divi 5.</p><ul class="tech"><li>WordPress</li><li>PHP</li><li>Divi</li><li>JavaScript</li></ul></div></article>
     <article><a href="https://orbit.game-u.com/"><img class="win" src="work-orbit.jpg" width="1200" height="750" alt="The Orbit sign-in page, with pictures of game courses behind it" loading="lazy"></a>
       <div><h3><a href="https://orbit.game-u.com/">Orbit by GameU</a></h3><p>The learning platform for GameU’s students. I work on the pages people use, connect them to the server and fix problems on the live site.</p><ul class="tech"><li>TypeScript</li><li>Python</li><li>FastAPI</li></ul></div></article>
+    <article><a href="https://www.prepscholar.com/"><img class="win" src="work-prepscholar.jpg" width="1200" height="750" alt="The PrepScholar home page, with buttons for tests such as the SAT and ACT" loading="lazy"></a>
+      <div><h3><a href="https://www.prepscholar.com/">PrepScholar</a></h3><p>Online preparation for tests such as the SAT and ACT. I build and look after features and fix problems on the live site.</p><ul class="tech"><li>WordPress</li><li>JavaScript</li><li>REST APIs</li></ul></div></article>
     <article><a href="https://everleaf.de/"><img class="win" src="work-everleaf.jpg" width="1200" height="750" alt="The EverLeaf home page, in German, for sales and customer care services" loading="lazy"></a>
       <div><h3><a href="https://everleaf.de/">EverLeaf</a></h3><p>A German company that does sales and customer care for other businesses. I built website features, job listings, application forms and content in several languages.</p><ul class="tech"><li>WordPress</li><li>PHP</li><li>Bootstrap</li><li>JavaScript</li></ul></div></article>
     <article><a href="https://patzina-lotz.com/"><img class="win" src="work-patzina.jpg" width="1200" height="750" alt="The Patzina Lotz home page, in German, for a law firm" loading="lazy"></a>
       <div><h3><a href="https://patzina-lotz.com/">Patzina Lotz</a></h3><p>The website of a German law firm for court cases and company law, in more than one language.</p><ul class="tech"><li>WordPress</li><li>Elementor</li><li>WPML</li><li>PHP</li></ul></div></article>
   </div>
+  <h3 class="also">Behind a login</h3>
+  <ul class="more">
+    <li><b>CYDEO learning platform</b>Reusable page parts and course management tools, built with Angular and TypeScript.</li>
+    <li><b>EverLeaf AI assistant</b>Answers staff questions about work and days of leave.</li>
+    <li><b>EverLeaf staff system</b>Manages staff, bonuses and payroll tasks.</li>
+    <li><b>Elkos booking system</b>Handles bookings inside the company.</li>
+  </ul>
 </div></section>
 
 <section class="band plain" id="experience"><div class="in">
@@ -154,6 +150,24 @@ nav{gap:20px}nav a.far{display:none}
   <p>I’m Qendrim, a full-stack developer from Mitrovica, Kosovo. I work on both sides of a website: what people see, and the server and database behind it. I speak Albanian and English.</p>
   <p>Want to talk about a project? Write to me on LinkedIn. My code is on GitHub.</p>
   <div class="go"><a class="btn" href="https://www.linkedin.com/in/qendrim-sadiku-59837b121/">Message me on LinkedIn</a><a class="btn quiet" href="https://github.com/qendrim-sadiku">See my GitHub</a></div>
+</div></section>
+
+<section class="band" id="clip50"><div class="in two">
+  <div class="text">
+    <h2>Clip50</h2>
+    <p>It remembers the last 50 things you copied: texts, pictures and small files. Press Ctrl + Alt + V, pick one, and it’s pasted where you were typing.</p>
+    <div class="go"><a class="btn" href="https://qendrim-sadiku.github.io/clip50/">Try it and download</a><span>For Windows, Mac and Linux</span></div>
+  </div>
+  <div class="pair"><img class="win" src="clip-light.png" alt="The Clip50 list in a light theme" loading="lazy"><img class="win" src="clip-look.png" alt="Clip50’s settings for theme, color and size" loading="lazy"></div>
+</div></section>
+
+<section class="band plain" id="disk"><div class="in two flip">
+  <div><img class="win" src="disk-ask.png" alt="Disk Checker asking before it deletes: a game folder that a shortcut uses, and a download cache that is usually safe to delete" loading="lazy"></div>
+  <div class="text">
+    <h2>Disk Checker</h2>
+    <p>It shows what is filling up your PC. For every file and folder it says what it is, what uses it, and what happens if you delete it.</p>
+    <div class="go"><a class="btn" href="disk-checker/">Try it and download</a><span>For Windows</span></div>
+  </div>
 </div></section>
 </main>
 <footer><span>Qendrim Sadiku</span><a href="https://qendrim-sadiku.github.io/clip50/">Clip50</a><a href="disk-checker/">Disk Checker</a><a href="https://github.com/qendrim-sadiku">GitHub</a><a href="https://www.linkedin.com/in/qendrim-sadiku-59837b121/">LinkedIn</a></footer>
